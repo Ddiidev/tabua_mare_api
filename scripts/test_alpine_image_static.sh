@@ -12,9 +12,9 @@ fail() {
 }
 
 grep -Fq 'VOLUME ["/app/data"]' "${dockerfile}" || fail '/app/data sem VOLUME declarado'
-grep -Fq 'ENV V_COMMIT=cf7a81ebc3cc74612b151edbfa2781e2b29b65d6' "${dockerfile}" || \
+grep -Fq 'ENV V_COMMIT=f9ebca402799a19b449d38d2b55b97a95cc33b04' "${dockerfile}" || \
 	fail 'commit V nao esta fixado por ENV no builder'
-grep -Fq 'VC_COMMIT=af031914695c1971c5bb309547525b4f7ddabd10' "${dockerfile}" || \
+grep -Fq 'VC_COMMIT=3eda45e0e6d9ac3c0757dcde9ff19f3c33bd0ee6' "${dockerfile}" || \
 	fail 'commit VC correspondente nao esta fixado por ENV no builder'
 if grep -Eq '^ARG (V|VC|VEEMARKER|DOTENV|V_STRIPE)_COMMIT=' "${dockerfile}"; then
 	fail 'pin de dependencia pode ser sobrescrito por build-arg'

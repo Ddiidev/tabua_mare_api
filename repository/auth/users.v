@@ -19,7 +19,8 @@ pub:
 // Se (provider, provider_uid) existe, atualiza name/email/avatar e retorna o user.
 // Se nao, cria user + user_identity e retorna.
 pub fn upsert_by_provider(mut db pg.DB, provider string, provider_uid string, email string, name string, avatar_url string, raw_json string) !UpsertResult {
-	mut tx := db.begin()!
+	// A consulta apos o lock precisa enxergar o cadastro confirmado enquanto a transacao esperava.
+	mut tx := db.begin(transaction_level: .read_committed)!
 	defer {
 		tx.rollback() or {}
 	}

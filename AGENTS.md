@@ -129,7 +129,7 @@ repository/
 entities/          — ORM/domain structs for tide data, users, API keys, and rate-limit records
 cache/             — in-memory TTL cache (5-minute expiry)
 domain/            — auth domain (JWT, Google OAuth, avatar cache)
-pages/             — HTML templates rendered via leafscale.veemarker
+pages/             — HTML templates rendered via ddiidev.veemarker
 tests/             — unit and integration tests; SQLite-backed tests need the local data file, PostgreSQL migration tests are opt-in
 ```
 
@@ -193,7 +193,7 @@ v -cc gcc -ldflags "-Wl,--gc-sections -ffunction-sections -fdata-sections" -gc b
 
 ### Templating
 
-HTML pages use `leafscale.veemarker` (not V's built-in `$tmpl`). Templates live in `./pages/` and are rendered with a data map:
+HTML pages use `ddiidev.veemarker` (not V's built-in `$tmpl`). Templates live in `./pages/` and are rendered with a data map:
 ```v
 engine := veemarker.new_engine(veemarker.EngineConfig{ template_dir: './pages', cache_enabled: true })
 ctx.html(engine.render('index.html', data) or { '' })

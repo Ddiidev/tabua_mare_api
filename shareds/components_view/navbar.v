@@ -1,6 +1,6 @@
 module components_view
 
-import leafscale.veemarker
+import ddiidev.veemarker
 
 pub fn (cv ComponentsView) navbar(current_page string, is_logged_in bool) string {
 	is_root := current_page == '/'

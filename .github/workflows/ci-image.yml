@@ -14,9 +14,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  V_COMMIT: ee3ef57ffded3cf182930a8d64fe6fa7b7b2ce1e
-  VC_COMMIT: 9871c172787d9622611188b75cb55773b1db2020
-  VEEMARKER_COMMIT: 1510ef5a7cbf980f2e075f02baada7190748e3f7
+  V_COMMIT: f9ebca402799a19b449d38d2b55b97a95cc33b04
+  VC_COMMIT: 3eda45e0e6d9ac3c0757dcde9ff19f3c33bd0ee6
+  VEEMARKER_COMMIT: 0679eaebd1651eee82a22df00342f84c1c2df2ed
   DOTENV_COMMIT: 1d9477c8b1a3f5ca14b2eb042c4e6d52449b75d4
   V_STRIPE_COMMIT: 2c999a60f9569794f4f912e33b565501e8373420
   LOCAL_IMAGE: tabua-mare-api:ci-${{ github.sha }}
@@ -105,7 +105,7 @@ jobs:
             set -euo pipefail
             sudo apt-get update
             sudo apt-get install -y --no-install-recommends \
-              build-essential libgc-dev libpq-dev libssl-dev libsqlite3-dev
+              build-essential libgc-dev libpq-dev libssl-dev libsqlite3-dev pkg-config
 
             if [[ -x /tmp/v/v ]]; then
               echo "Toolchain V restaurada do cache: $(/tmp/v/v version)"
@@ -132,9 +132,9 @@ jobs:
             # passos seguintes, entao a trilha precisa do PATH aqui dentro tambem.
             export PATH="/tmp/v:$PATH"
 
-            mkdir -p "$HOME/.vmodules/leafscale" "$HOME/.vmodules/ken0x0a"
-            git clone https://github.com/leafscale/veemarker.git "$HOME/.vmodules/leafscale/veemarker"
-            git -C "$HOME/.vmodules/leafscale/veemarker" checkout --detach "$VEEMARKER_COMMIT"
+            mkdir -p "$HOME/.vmodules/ddiidev" "$HOME/.vmodules/ken0x0a"
+            git clone https://github.com/ddiidev/veemarker.git "$HOME/.vmodules/ddiidev/veemarker"
+            git -C "$HOME/.vmodules/ddiidev/veemarker" checkout --detach "$VEEMARKER_COMMIT"
             git clone https://github.com/ken0x0a/v-dotenv.git "$HOME/.vmodules/ken0x0a/dotenv"
             git -C "$HOME/.vmodules/ken0x0a/dotenv" checkout --detach "$DOTENV_COMMIT"
             git clone https://github.com/Ddiidev/v-stripe.git "$HOME/.vmodules/v_stripe"
