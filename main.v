@@ -11,7 +11,7 @@ import shareds.web_ctx
 import shareds.conf_env
 import domain.auth_user
 import shareds.infradb_pg
-import leafscale.veemarker
+import ddiidev.veemarker
 import shareds.components_view
 
 // O V3 omite o prefixo `orm__` em algumas chamadas de métodos genéricos.

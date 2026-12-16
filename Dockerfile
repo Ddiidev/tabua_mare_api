@@ -1,8 +1,8 @@
 FROM alpine:3.22 AS builder
 
-ENV V_COMMIT=cf7a81ebc3cc74612b151edbfa2781e2b29b65d6 \
-    VC_COMMIT=af031914695c1971c5bb309547525b4f7ddabd10 \
-    VEEMARKER_COMMIT=1510ef5a7cbf980f2e075f02baada7190748e3f7 \
+ENV V_COMMIT=f9ebca402799a19b449d38d2b55b97a95cc33b04 \
+    VC_COMMIT=3eda45e0e6d9ac3c0757dcde9ff19f3c33bd0ee6 \
+    VEEMARKER_COMMIT=0679eaebd1651eee82a22df00342f84c1c2df2ed \
     DOTENV_COMMIT=1d9477c8b1a3f5ca14b2eb042c4e6d52449b75d4 \
     V_STRIPE_COMMIT=2c999a60f9569794f4f912e33b565501e8373420
 
@@ -33,14 +33,14 @@ RUN git init -q /opt/v \
     && test "$(git -C /opt/v/vc rev-parse HEAD)" = "${VC_COMMIT}" \
     && /opt/v/v version | grep -F 'V 0.5.2'
 
-RUN mkdir -p /root/.vmodules/leafscale /root/.vmodules/ken0x0a \
-    && git clone https://github.com/leafscale/veemarker.git /root/.vmodules/leafscale/veemarker \
-    && git -C /root/.vmodules/leafscale/veemarker checkout --detach "${VEEMARKER_COMMIT}" \
+RUN mkdir -p /root/.vmodules/ddiidev /root/.vmodules/ken0x0a \
+    && git clone https://github.com/ddiidev/veemarker.git /root/.vmodules/ddiidev/veemarker \
+    && git -C /root/.vmodules/ddiidev/veemarker checkout --detach "${VEEMARKER_COMMIT}" \
     && git clone https://github.com/ken0x0a/v-dotenv.git /root/.vmodules/ken0x0a/dotenv \
     && git -C /root/.vmodules/ken0x0a/dotenv checkout --detach "${DOTENV_COMMIT}" \
-    && git clone https://github.com/Ddiidev/v-stripe.git /root/.vmodules/v_stripe \
+    && git clone https://github.com/ddiidev/v-stripe.git /root/.vmodules/v_stripe \
     && git -C /root/.vmodules/v_stripe checkout --detach "${V_STRIPE_COMMIT}" \
-    && test "$(git -C /root/.vmodules/leafscale/veemarker rev-parse HEAD)" = "${VEEMARKER_COMMIT}" \
+    && test "$(git -C /root/.vmodules/ddiidev/veemarker rev-parse HEAD)" = "${VEEMARKER_COMMIT}" \
     && test "$(git -C /root/.vmodules/ken0x0a/dotenv rev-parse HEAD)" = "${DOTENV_COMMIT}" \
     && test "$(git -C /root/.vmodules/v_stripe rev-parse HEAD)" = "${V_STRIPE_COMMIT}"
 
@@ -64,7 +64,7 @@ RUN /opt/v/v \
 
 FROM alpine:3.22 AS runtime
 
-LABEL org.opencontainers.image.source="https://github.com/Ddiidev/tabua_mare_api"
+LABEL org.opencontainers.image.source="https://github.com/ddiidev/tabua_mare_api"
 
 RUN apk add --no-cache \
     ca-certificates \
