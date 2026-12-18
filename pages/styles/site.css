@@ -886,6 +886,19 @@ footer {
   position: relative;
 }
 
+.quick-start-dialog {
+  border: 0;
+  padding: 0;
+  margin: auto;
+  max-width: calc(100vw - 2rem);
+  max-height: 90vh;
+  background: transparent;
+}
+
+.quick-start-dialog::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
 .modal-header {
   display: flex;
   justify-content: space-between;

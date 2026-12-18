@@ -44,7 +44,7 @@
         <h1 id="docs-title">Documentação da Tábua de Maré API</h1>
         <p>Integre dados de maré brasileiros com exemplos diretos e respostas previsíveis.</p>
         <div class="docs-actions">
-          <button class="btn btn-primary" @click="showQuickStart = true">
+          <button class="btn btn-primary" @click="openQuickStart">
             Quick start
           </button>
           <a href="/openapi.json" role="button" class="outline">OpenAPI JSON</a>
@@ -783,15 +783,18 @@ navigator.geolocation.getCurrentPosition(async (pos) => {
     </div>
 
     <!-- Quick Start Modal -->
-    <dialog :open="showQuickStart" @click="showQuickStart = false">
+    <dialog id="quick-start-dialog" class="quick-start-dialog"
+      @click="$event.target === $el && $el.close()">
       <div class="modal-content" @click.stop>
         <div class="modal-header">
           <h3>Quick Start</h3>
-          <button class="close-btn" @click="showQuickStart = false">×</button>
+          <form method="dialog">
+            <button class="close-btn" aria-label="Fechar Quick Start">×</button>
+          </form>
         </div>
         <div>
-          <h4>1. Crie sua conta gratuita:</h4>
-          <p>Clique em <a href="/auth/google"><strong>Criar/Logar</strong></a> no menu para acessar o dashboard, gerenciar suas api_keys e acompanhar o uso.</p>
+          <h4>1. Teste sem criar uma conta:</h4>
+          <p>Não é necessário ter uma conta nem uma api_key para testar a API. Se quiser acessar o dashboard, gerenciar suas api_keys e acompanhar o uso, clique em <a href="/auth/google"><strong>Criar/Logar</strong></a> no menu.</p>
 
           <h4>2. Primeira requisição:</h4>
           <div class="code-block">
@@ -885,10 +888,12 @@ navigator.geolocation.getCurrentPosition(async (pos) => {
 
     createApp({
       apiVersion: 'v2',
-      showQuickStart: false,
       showContactModal: false,
       showMobileMenu: false,
       url_env: window.location.origin,
+      openQuickStart() {
+        document.getElementById('quick-start-dialog').showModal();
+      },
     }).mount();
 
     // Smooth scrolling para links âncora
