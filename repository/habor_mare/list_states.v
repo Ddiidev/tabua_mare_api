@@ -1,6 +1,5 @@
 module habor_mare
 
-import orm
 import pool
 import time
 import arrays
@@ -16,14 +15,11 @@ pub fn list_states(mut pool_conn pool.ConnectionPool) !types.ResultValues[string
 		pool_conn.put(conn) or { println(err.msg()) }
 	}
 
-	mut qb := orm.new_query[entities.DataMare](db)
-
 	year := time.now().year
-	distinct_states := arrays.distinct(qb
-		.select('state')!
-		.where('year = ?', year)!
-		.query()!
-		.map(it.state))
+	states := sql db {
+		select state from entities.DataMare where year == year
+	}!
+	distinct_states := arrays.distinct(states.map(it.state))
 
 	return types.ResultValues[string]{
 		data:  distinct_states

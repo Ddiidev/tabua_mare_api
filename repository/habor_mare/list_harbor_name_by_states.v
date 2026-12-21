@@ -1,6 +1,5 @@
 module habor_mare
 
-import orm
 import pool
 import time
 import entities
@@ -18,18 +17,15 @@ pub fn list_harbor_name_by_states(mut pool_conn pool.ConnectionPool, state strin
 
 	year := time.now().year
 
-	mut qb := orm.new_query[entities.DataMare](db)
-
-	harbor_name := qb
-		.where('year = ? && state = ?', year, state)!
-		.select('id_harbor_state', 'harbor_name', 'data_collection_institution')!
-		.query()!
-		.map(dto.DTOHaborMareListHaborNameByState{
-			id:                          it.id_harbor_state
-			year:                        year
-			harbor_name:                 it.harbor_name
-			data_collection_institution: it.data_collection_institution
-		})
+	harbor_rows := sql db {
+		select id_harbor_state, harbor_name, data_collection_institution from entities.DataMare where year == year && state == state
+	}!
+	harbor_name := harbor_rows.map(dto.DTOHaborMareListHaborNameByState{
+		id:                          it.id_harbor_state
+		year:                        year
+		harbor_name:                 it.harbor_name
+		data_collection_institution: it.data_collection_institution
+	})
 
 	return types.ResultValues{
 		data:  harbor_name
@@ -46,18 +42,15 @@ pub fn list_harbor_name_by_states_v1(mut pool_conn pool.ConnectionPool, state st
 	}
 	year := time.now().year
 
-	mut qb := orm.new_query[entities.DataMare](db)
-
-	harbor_name := qb
-		.where('year = ? && state = ?', year, state)!
-		.select('id', 'harbor_name', 'data_collection_institution', 'year')!
-		.query()!
-		.map(dto.DTOHaborMareListHaborNameByStateV1{
-			id:                          it.id
-			year:                        it.year
-			harbor_name:                 it.harbor_name
-			data_collection_institution: it.data_collection_institution
-		})
+	harbor_rows := sql db {
+		select id, harbor_name, data_collection_institution, year from entities.DataMare where year == year && state == state
+	}!
+	harbor_name := harbor_rows.map(dto.DTOHaborMareListHaborNameByStateV1{
+		id:                          it.id
+		year:                        it.year
+		harbor_name:                 it.harbor_name
+		data_collection_institution: it.data_collection_institution
+	})
 
 	return types.ResultValues{
 		data:  harbor_name

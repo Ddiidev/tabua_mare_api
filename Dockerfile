@@ -1,10 +1,11 @@
 FROM alpine:3.22 AS builder
 
-ENV V_COMMIT=f9ebca402799a19b449d38d2b55b97a95cc33b04 \
-    VC_COMMIT=3eda45e0e6d9ac3c0757dcde9ff19f3c33bd0ee6 \
+ENV V_COMMIT=172b0512ed7728d31df573c582aae08e092c1994 \
+    VC_COMMIT=d49f0ca903a494d4251e23d8fc8912b7a7e22bf7 \
     VEEMARKER_COMMIT=0679eaebd1651eee82a22df00342f84c1c2df2ed \
-    DOTENV_COMMIT=1d9477c8b1a3f5ca14b2eb042c4e6d52449b75d4 \
-    V_STRIPE_COMMIT=2c999a60f9569794f4f912e33b565501e8373420
+    DOTENV_COMMIT=623e0dc5f14c76fb850adfc587928e7d9f86421c \
+    V_STRIPE_COMMIT=50a25a69352c3d64335d3a1c3835c567e69190cb \
+    VMODULES=/root/.vmodules
 
 RUN apk add --no-cache \
     build-base \
@@ -31,12 +32,12 @@ RUN git init -q /opt/v \
     && make -C /opt/v local=1 \
     && test "$(git -C /opt/v rev-parse HEAD)" = "${V_COMMIT}" \
     && test "$(git -C /opt/v/vc rev-parse HEAD)" = "${VC_COMMIT}" \
-    && /opt/v/v version | grep -F 'V 0.5.2'
+    && /opt/v/v version | grep -F 'V 0.5.3'
 
 RUN mkdir -p /root/.vmodules/ddiidev /root/.vmodules/ken0x0a \
     && git clone https://github.com/ddiidev/veemarker.git /root/.vmodules/ddiidev/veemarker \
     && git -C /root/.vmodules/ddiidev/veemarker checkout --detach "${VEEMARKER_COMMIT}" \
-    && git clone https://github.com/ken0x0a/v-dotenv.git /root/.vmodules/ken0x0a/dotenv \
+    && git clone https://github.com/Ddiidev/v-dotenv.git /root/.vmodules/ken0x0a/dotenv \
     && git -C /root/.vmodules/ken0x0a/dotenv checkout --detach "${DOTENV_COMMIT}" \
     && git clone https://github.com/ddiidev/v-stripe.git /root/.vmodules/v_stripe \
     && git -C /root/.vmodules/v_stripe checkout --detach "${V_STRIPE_COMMIT}" \
