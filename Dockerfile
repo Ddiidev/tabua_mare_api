@@ -1,7 +1,7 @@
 FROM alpine:3.22 AS builder
 
-ENV V_COMMIT=f9ebca402799a19b449d38d2b55b97a95cc33b04 \
-    VC_COMMIT=3eda45e0e6d9ac3c0757dcde9ff19f3c33bd0ee6 \
+ENV V_COMMIT=172b0512ed7728d31df573c582aae08e092c1994 \
+    VC_COMMIT=d49f0ca903a494d4251e23d8fc8912b7a7e22bf7 \
     VEEMARKER_COMMIT=0679eaebd1651eee82a22df00342f84c1c2df2ed \
     DOTENV_COMMIT=1d9477c8b1a3f5ca14b2eb042c4e6d52449b75d4 \
     V_STRIPE_COMMIT=2c999a60f9569794f4f912e33b565501e8373420
@@ -31,7 +31,7 @@ RUN git init -q /opt/v \
     && make -C /opt/v local=1 \
     && test "$(git -C /opt/v rev-parse HEAD)" = "${V_COMMIT}" \
     && test "$(git -C /opt/v/vc rev-parse HEAD)" = "${VC_COMMIT}" \
-    && /opt/v/v version | grep -F 'V 0.5.2'
+    && /opt/v/v version | grep -F 'V 0.5.3'
 
 RUN mkdir -p /root/.vmodules/ddiidev /root/.vmodules/ken0x0a \
     && git clone https://github.com/ddiidev/veemarker.git /root/.vmodules/ddiidev/veemarker \

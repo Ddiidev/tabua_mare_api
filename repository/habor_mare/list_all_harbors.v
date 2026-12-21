@@ -1,6 +1,5 @@
 module habor_mare
 
-import orm
 import pool
 import time
 import entities
@@ -13,9 +12,10 @@ pub fn list_all_harbors(mut pool_conn pool.ConnectionPool) !types.ResultValues[d
 	conn := pool_conn.get()!
 	db := conn as db_provider.DB
 
-	mut qb := orm.new_query[entities.DataMare](db)
-
-	harbors := qb.where('year = ?', time.now().year)!.query()!
+	year := time.now().year
+	harbors := sql db {
+		select from entities.DataMare where year == year
+	}!
 	harbor_ids := harbors.map(it.id)
 
 	geo_location := sql db {
@@ -57,10 +57,10 @@ pub fn list_all_harbors_by_state(mut pool_conn pool.ConnectionPool, state string
 	conn := pool_conn.get()!
 	db := conn as db_provider.DB
 
-	mut qb := orm.new_query[entities.DataMare](db)
-
 	year := time.now().year
-	harbors := qb.where('state = ? && year = ?', state, year)!.query()!
+	harbors := sql db {
+		select from entities.DataMare where state == state && year == year
+	}!
 	data_mare_ids := harbors.map(it.id)
 
 	geo_location := sql db {

@@ -14,8 +14,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  V_COMMIT: f9ebca402799a19b449d38d2b55b97a95cc33b04
-  VC_COMMIT: 3eda45e0e6d9ac3c0757dcde9ff19f3c33bd0ee6
+  V_COMMIT: 172b0512ed7728d31df573c582aae08e092c1994
+  VC_COMMIT: d49f0ca903a494d4251e23d8fc8912b7a7e22bf7
   VEEMARKER_COMMIT: 0679eaebd1651eee82a22df00342f84c1c2df2ed
   DOTENV_COMMIT: 1d9477c8b1a3f5ca14b2eb042c4e6d52449b75d4
   V_STRIPE_COMMIT: 2c999a60f9569794f4f912e33b565501e8373420
@@ -127,7 +127,7 @@ jobs:
             fi
             test "$(git -C /tmp/v rev-parse HEAD)" = "$V_COMMIT"
             test "$(git -C /tmp/v/vc rev-parse HEAD)" = "$VC_COMMIT"
-            /tmp/v/v version | grep -F 'V 0.5.2'
+            /tmp/v/v version | grep -F 'V 0.5.3'
             # Os contratos chamam `v` direto. O append em GITHUB_PATH so vale para os
             # passos seguintes, entao a trilha precisa do PATH aqui dentro tambem.
             export PATH="/tmp/v:$PATH"

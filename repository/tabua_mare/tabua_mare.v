@@ -1,6 +1,5 @@
 module tabua_mare
 
-import orm
 import time
 import pool
 import entities
@@ -16,41 +15,34 @@ pub fn get_tabua_mare_by_month_days(mut pool_conn pool.ConnectionPool, harbor_id
 		pool_conn.put(conn) or { println(err.msg()) }
 	}
 
-	mut qb_harbor := orm.new_query[entities.DataMareWithoutFK](db)
-
 	year := time.now().year
 
-	mut harbor := qb_harbor
-		.where('id_harbor_state = ? && year = ?', harbor_id, year)!
-		.query()!
+	harbor := sql db {
+		select from entities.DataMareWithoutFK where id_harbor_state == harbor_id && year == year
+	}!
 
 	if harbor.len == 0 {
 		return error('Nenhum dado de porto encontrado para o ID especificado')
 	}
 
-	mut qb_month := orm.new_query[entities.MonthDataWithoutFK](db)
-	mut month_data := qb_month
-		.where('data_mare_id = ? && month = ?', harbor[0].id, month)!
-		.select('id', 'month', 'month_name')!
-		.query()!
+	harbor_db_id := harbor[0].id
+	month_data := sql db {
+		select id, month, month_name from entities.MonthDataWithoutFK where data_mare_id == harbor_db_id && month == month
+	}!
 
 	if month_data.len == 0 {
 		return error('Nenhum dado mensal encontrado para o porto e mês especificados')
 	}
 
-	mut qb_month_days := orm.new_query[entities.DayDataWithoutFK](db)
-	mut qb_hours := orm.new_query[entities.HourData](db)
+	month_db_id := month_data[0].id
+	days_data := sql db {
+		select id, day, weekday_name from entities.DayDataWithoutFK where month_data_id == month_db_id && day in days order by day
+	}!
 
-	mut days_data := qb_month_days
-		.where('month_data_id = ? && day IN ?', month_data[0].id, days.map(it))!
-		.order(.asc, 'day')!
-		.select('id', 'day', 'weekday_name')!
-		.query()!
-
-	mut hours_from_days := qb_hours
-		.where('day_data_id IN ?', orm.Primitive(days_data.map(it.id)))!
-		.select('day_data_id', 'hour', 'level')!
-		.query()!
+	day_ids := days_data.map(it.id)
+	hours_from_days := sql db {
+		select day_data_id, hour, level from entities.HourData where day_data_id in day_ids
+	}!
 
 	mut days_data_with_hours := []dto.DTODayData{}
 	for curr_day in days_data {

@@ -1,6 +1,5 @@
 module habor_mare
 
-import orm
 import pool
 import time
 import entities
@@ -19,12 +18,10 @@ pub fn get_harbor_by_ids(mut pool_conn pool.ConnectionPool, harbor_ids []string)
 		pool_conn.put(conn) or { println(err.msg()) }
 	}
 
-	mut qb := orm.new_query[entities.DataMareWithoutFK](db)
-
 	year := time.now().year
-	harbors := qb.where('year = ? && id_harbor_state IN ?', year, ids_ordered.map(it))!.select('id',
-		'id_harbor_state', 'card', 'state', 'timezone', 'mean_level', 'harbor_name',
-		'data_collection_institution')!.query()!
+	harbors := sql db {
+		select id, id_harbor_state, card, state, timezone, mean_level, harbor_name, data_collection_institution from entities.DataMareWithoutFK where year == year && id_harbor_state in ids_ordered
+	}!
 	ids := harbors.map(it.id)
 
 	geo_location := sql db {
@@ -71,12 +68,10 @@ pub fn get_harbor_by_ids_only_id(mut pool_conn pool.ConnectionPool, harbor_ids [
 		pool_conn.put(conn) or { println(err.msg()) }
 	}
 
-	mut qb := orm.new_query[entities.DataMareWithoutFK](db)
-
 	year := time.now().year
-	harbors := qb.where('year = ? && id_harbor_state IN ?', year, ids_ordered.map(it))!
-		.select('id_harbor_state')!
-		.query()!
+	harbors := sql db {
+		select id_harbor_state from entities.DataMareWithoutFK where year == year && id_harbor_state in ids_ordered
+	}!
 
 	return harbors[0] or { return error('Não foi encontrado um porto perto das coordenadas') }.id_harbor_state
 }
