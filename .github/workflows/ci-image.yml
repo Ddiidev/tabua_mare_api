@@ -82,6 +82,7 @@ jobs:
         run: |
           npm ci
           npm run css:build
+          git diff --exit-code -- pages/assets/css
 
       - name: Buildx
         uses: docker/setup-buildx-action@v3

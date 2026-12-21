@@ -29,6 +29,8 @@ node_modules/
 *.sqlite-shm
 *.sqlite-wal
 *.js
+!/pages/assets/js/home.js
+!/pages/assets/vendor/petite-vue-0.4.1.iife.js
 
 # Ignore files
 *.txt

@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, dirname, join, resolve } from "node:path";
+import { basename, dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { transform } from "lightningcss";
@@ -71,10 +71,11 @@ try {
     const contentFiles = [
       ...sharedTemplates,
       ...templates.map((file) => join(root, "pages", file)),
+      ...(bundle === "home" ? [join(root, "pages/assets/js/home.js")] : []),
     ];
     const content = await Promise.all(
       contentFiles.map(async (file) => ({
-        extension: "html",
+        extension: extname(file).slice(1),
         raw: await readFile(file, "utf8"),
       })),
     );

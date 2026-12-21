@@ -21,6 +21,7 @@ const agent_home_markdown = '# Tábua de Maré API\n\n> API REST pública para c
 struct App {
 	veb.Controller
 	veb.StaticHandler
+	veb.Middleware[web_ctx.WsCtx]
 	components_view.ComponentsView
 	env shared conf_env.EnvConfig
 mut:
@@ -28,6 +29,13 @@ mut:
 	health_pool  &pool.ConnectionPool
 	pg_holder    &infradb_pg.PgHolder
 	server_ready chan &veb.Server
+}
+
+fn cache_project_previews(mut ctx web_ctx.WsCtx) bool {
+	if ctx.res.status_code == 200 && ctx.req.url.starts_with('/pages/assets/images/site-previews/') {
+		ctx.set_header(.cache_control, 'public, max-age=86400')
+	}
+	return true
 }
 
 fn request_shutdown(_ os.Signal) {
@@ -121,6 +129,7 @@ fn main() {
 	app.register_controller[APIControllerV2, web_ctx.WsCtx]('/api/v2', mut api_controller_v2)!
 	app.register_controller[AuthController, web_ctx.WsCtx]('/auth', mut auth_controller)!
 	app.mount_static_folder_at('./pages/assets', '/pages/assets')!
+	app.use(handler: cache_project_previews, after: true)
 	app.mount_static_folder_at('./pages/static', '/')!
 	os.signal_opt(.term, request_shutdown) or {
 		panic('Failed to register SIGTERM handler: ${err}')
