@@ -1,0 +1,147 @@
+for (const button of document.querySelectorAll(".user-card__preview")) {
+  const image = button.querySelector("[data-preview-src]");
+  const status = button.querySelector(".user-card__preview-status");
+
+  function loadPreview() {
+    if (image.hasAttribute("src")) return;
+
+    status.textContent = "Carregando prévia…";
+    status.hidden = false;
+    image.src = image.dataset.previewSrc;
+  }
+
+  button.addEventListener("pointerenter", loadPreview);
+  button.addEventListener("focus", loadPreview);
+  button.addEventListener("click", () => {
+    button.focus({ preventScroll: true });
+    loadPreview();
+  });
+
+  image.addEventListener("load", () => {
+    status.hidden = true;
+  });
+
+  image.addEventListener("error", () => {
+    image.removeAttribute("src");
+    status.textContent = "Não foi possível carregar a prévia. Tente novamente.";
+  });
+}
+
+mountTideConsole();
+
+function mountTideConsole() {
+  const { createApp } = PetiteVue;
+  const endpointOptions = [
+    {
+      title: 'Estados disponíveis',
+      path: '/api/v2/states'
+    },
+    {
+      title: 'Portos por estado',
+      path: '/api/v2/harbor_names/pb'
+    },
+    {
+      title: 'Dados do porto',
+      path: '/api/v2/harbors/[pb01]'
+    },
+    {
+      title: 'Tábua de maré',
+      path: '/api/v2/tabua-mare/pb01/1/[1,2,3]'
+    },
+    {
+      title: 'Tábua mais próxima',
+      path: '/api/v2/geo-tabua-mare/[-7.11509,-34.864]/pb/1/[1,2,3]'
+    },
+    {
+      title: 'Porto mais próximo no estado',
+      path: '/api/v2/nearested-harbor/pb/[-7.11509,-34.864]'
+    },
+    {
+      title: 'Porto mais próximo',
+      path: '/api/v2/nearest-harbor-independent-state/[-7.11509,-34.864]'
+    }
+  ];
+  createApp({
+    billing: 'monthly',
+    endpoints: endpointOptions,
+    selectedEndpoint: endpointOptions[0],
+    requestState: 'idle',
+    responseText: '{\n  "pronto": true,\n  "mensagem": "Clique em Executar para consultar a API"\n}',
+    statusLabel: 'pronto',
+    responseTimeLabel: 'tempo —',
+    tideFrame: 0,
+    tideOffset: 0,
+    tideLastFrame: 0,
+    tideSettlingAt: 0,
+    selectEndpoint(endpoint, event) {
+      this.selectedEndpoint = endpoint;
+      this.requestState = 'idle';
+      this.statusLabel = 'pronto';
+      this.responseText = '{\n  "pronto": true,\n  "mensagem": "Clique em Executar para consultar a API"\n}';
+      this.responseTimeLabel = 'tempo —';
+      cancelAnimationFrame(this.tideFrame);
+      this.tideLastFrame = 0;
+      this.tideSettlingAt = 0;
+      event.currentTarget.closest('details').open = false;
+    },
+    startTide() {
+      cancelAnimationFrame(this.tideFrame);
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      this.tideLastFrame = 0;
+      this.tideSettlingAt = 0;
+      this.tideFrame = requestAnimationFrame((now) => this.moveTide(now));
+    },
+    moveTide(now) {
+      const elapsed = this.tideLastFrame ? Math.min(now - this.tideLastFrame, 32) : 0;
+      const settlingProgress = this.tideSettlingAt
+        ? Math.min((now - this.tideSettlingAt) / 2400, 1)
+        : 0;
+      const speed = this.tideSettlingAt ? Math.pow(1 - settlingProgress, 3) : 1;
+      this.tideOffset += elapsed * speed;
+      this.tideLastFrame = now;
+
+      const waves = document.querySelectorAll('.tide-wave');
+      if (waves.length === 3) {
+        waves[0].style.backgroundPositionX = (-this.tideOffset * 0.2) + 'px';
+        waves[1].style.backgroundPositionX = (this.tideOffset * 0.28) + 'px';
+        waves[2].style.backgroundPositionX = (-this.tideOffset * 0.16) + 'px';
+      }
+      const boat = document.querySelector('.tide-boat');
+      if (boat) {
+        const bob = Math.sin(this.tideOffset / 115);
+        boat.style.setProperty('--tide-bob', (-1 - bob * 3) + 'px');
+        boat.style.setProperty('--tide-roll', (bob * 3) + 'deg');
+      }
+
+      if (settlingProgress < 1) {
+        this.tideFrame = requestAnimationFrame((nextNow) => this.moveTide(nextNow));
+      }
+    },
+    settleTide() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      this.tideSettlingAt = performance.now();
+    },
+    async runDemo() {
+      const startedAt = performance.now();
+      this.requestState = 'loading';
+      this.statusLabel = 'consultando';
+      this.responseTimeLabel = 'tempo …';
+      this.responseText = '{\n  "carregando": true\n}';
+      requestAnimationFrame(() => this.startTide());
+      try {
+        const response = await fetch(this.selectedEndpoint.path, { credentials: 'same-origin' });
+        const body = await response.json();
+        this.responseText = JSON.stringify(body, null, 2);
+        this.requestState = response.ok ? 'success' : 'error';
+        this.statusLabel = response.ok ? response.status + ' sucesso' : response.status + ' erro';
+      } catch (error) {
+        this.requestState = 'error';
+        this.statusLabel = 'falha de rede';
+        this.responseText = JSON.stringify({ error: { message: error.message } }, null, 2);
+      } finally {
+        this.responseTimeLabel = 'tempo ' + Math.max(1, Math.round(performance.now() - startedAt)) + ' ms';
+        requestAnimationFrame(() => this.settleTide());
+      }
+    }
+  }).mount();
+}

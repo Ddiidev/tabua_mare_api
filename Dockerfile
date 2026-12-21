@@ -1,3 +1,14 @@
+FROM node:22-alpine AS styles
+
+WORKDIR /styles
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY scripts/build-css.mjs ./scripts/
+COPY pages/styles/ ./pages/styles/
+COPY pages/assets/js/home.js ./pages/assets/js/
+COPY pages/*.html ./pages/
+RUN npm run css:build
+
 FROM alpine:3.22 AS builder
 
 ENV V_COMMIT=172b0512ed7728d31df573c582aae08e092c1994 \
@@ -47,6 +58,7 @@ RUN mkdir -p /root/.vmodules/ddiidev /root/.vmodules/ken0x0a \
 
 WORKDIR /src
 COPY . .
+COPY --from=styles /styles/pages/assets/css ./pages/assets/css
 
 RUN /opt/v/v \
     -cc gcc \

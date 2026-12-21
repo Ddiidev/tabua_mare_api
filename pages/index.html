@@ -81,8 +81,10 @@
         background: var(--sun-500, #f2b934);
       }
     </style>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Kode+Mono:wght@400;600&amp;family=Spectral:wght@600;700&amp;display=swap" rel="stylesheet" />
-    <script src="https://unpkg.com/petite-vue@0.4.1/dist/petite-vue.iife.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Kode+Mono:wght@400;600&amp;family=Spectral:wght@600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media = 'all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Kode+Mono:wght@400;600&amp;family=Spectral:wght@600;700&amp;display=swap" rel="stylesheet" /></noscript>
+    <script defer data-cfasync="false" src="/pages/assets/vendor/petite-vue-0.4.1.iife.js"></script>
+    <script defer data-cfasync="false" src="/pages/assets/js/home.js"></script>
   </head>
   <body v-scope>
     ${ navbar }
@@ -99,6 +101,7 @@
             <a href="#console" role="button" class="button-sun">Testar API sem cadastro</a>
             <a href="/docs" role="button" class="outline">Ler documentação</a>
           </div>
+          <a class="carbon-badge" href="https://www.websitecarbon.com/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🌱</span> Consultar pegada de carbono</a>
           <ul class="home-hero__facts" aria-label="Resumo do acesso">
             <li><strong>16 req/min</strong><span>sem chave</span></li>
             <li><strong>Mensal livre</strong><span>acesso anônimo</span></li>
@@ -247,72 +250,92 @@
           <div class="users-grid">
             <article class="user-card user-card--with-preview">
               <div class="user-card__project">
-                <div class="user-card__logo user-card__logo--drone"><img src="https://droneskull.com.br/img/logo.png" alt="Logo Drone Skull"></div>
+                <div class="user-card__logo user-card__logo--drone"><img loading="lazy" decoding="async" src="https://droneskull.com.br/img/logo.png" alt="Logo Drone Skull"></div>
                 <div class="user-card__copy"><strong>Drone Skull</strong><span>Produção aérea cinematográfica</span><small>Dados para planejar cada voo com mais contexto.</small></div>
               </div>
               <div class="user-card__actions">
                 <a class="user-card__site" href="https://droneskull.com.br/" target="_blank" rel="noreferrer noopener" aria-label="Abrir o site Drone Skull"><span aria-hidden="true">↗</span></a>
                 <button class="user-card__preview" type="button" aria-label="Ver prévia do Drone Skull">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
-                  <span class="user-card__preview-tooltip" role="tooltip"><span class="user-card__preview-viewport"><img src="/pages/assets/images/site-previews/drone-skull.png" alt="Prévia completa do site Drone Skull"></span><span class="user-card__preview-caption">Drone Skull</span></span>
+                  <span class="user-card__preview-tooltip" role="tooltip"><span class="user-card__preview-viewport">
+                    <span class="user-card__preview-status" role="status" hidden></span>
+                    <img data-preview-src="/pages/assets/images/site-previews/panel/drone-skull.webp" alt="Prévia completa do site Drone Skull" decoding="async">
+                    <noscript><img src="/pages/assets/images/site-previews/panel/drone-skull.webp" alt="Prévia completa do site Drone Skull" loading="lazy"></noscript>
+                  </span><span class="user-card__preview-caption">Drone Skull</span></span>
                 </button>
               </div>
             </article>
             <article class="user-card user-card--with-preview">
               <div class="user-card__project">
-                <div class="user-card__logo user-card__logo--swell-full"><img src="https://swellcheckapp.vercel.app/Favicon.svg" alt="Logo Swell Check"></div>
+                <div class="user-card__logo user-card__logo--swell-full"><img loading="lazy" decoding="async" src="https://swellcheckapp.vercel.app/Favicon.svg" alt="Logo Swell Check"></div>
                 <div class="user-card__copy"><strong>Swell Check</strong><span>Condições para quem vai surfar</span><small>Previsões organizadas para decidir quando entrar no mar.</small></div>
               </div>
               <div class="user-card__actions">
                 <a class="user-card__site" href="https://swellcheckapp.vercel.app/" target="_blank" rel="noreferrer noopener" aria-label="Abrir o site Swell Check"><span aria-hidden="true">↗</span></a>
                 <button class="user-card__preview" type="button" aria-label="Ver prévia do Swell Check">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
-                  <span class="user-card__preview-tooltip" role="tooltip"><span class="user-card__preview-viewport"><img src="/pages/assets/images/site-previews/ondina.png" alt="Prévia completa do Ondina"></span><span class="user-card__preview-caption">Swell Check</span></span>
+                  <span class="user-card__preview-tooltip" role="tooltip"><span class="user-card__preview-viewport">
+                    <span class="user-card__preview-status" role="status" hidden></span>
+                    <img data-preview-src="/pages/assets/images/site-previews/panel/ondina.webp" alt="Prévia completa do Ondina" decoding="async">
+                    <noscript><img src="/pages/assets/images/site-previews/panel/ondina.webp" alt="Prévia completa do Ondina" loading="lazy"></noscript>
+                  </span><span class="user-card__preview-caption">Swell Check</span></span>
                 </button>
               </div>
             </article>
             <article class="user-card user-card--with-preview">
               <div class="user-card__project">
-                <div class="user-card__logo"><img src="/pages/assets/images/vamos-a-praia.svg" alt="Logo Vamos à praia?"></div>
+                <div class="user-card__logo"><img loading="lazy" decoding="async" src="/pages/assets/images/vamos-a-praia.svg" alt="Logo Vamos à praia?"></div>
                 <div class="user-card__copy"><strong>Vamos à praia?</strong><span>Maré e tempo para escolher o dia de praia</span><small>Ajuda a encontrar o melhor dia e horário com a maré e a previsão dos próximos 7 dias.</small></div>
               </div>
               <div class="user-card__actions">
                 <a class="user-card__site" href="https://vamosapraia.com.br/" target="_blank" rel="noreferrer noopener" aria-label="Abrir o site Vamos à praia?"><span aria-hidden="true">↗</span></a>
                 <button class="user-card__preview" type="button" aria-label="Ver prévia do Vamos à praia?">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
-                  <span class="user-card__preview-tooltip" role="tooltip"><span class="user-card__preview-viewport"><img src="/pages/assets/images/site-previews/vamos-a-praia.png" alt="Prévia completa do site Vamos à praia?"></span><span class="user-card__preview-caption">Vamos à praia?</span></span>
+                  <span class="user-card__preview-tooltip" role="tooltip"><span class="user-card__preview-viewport">
+                    <span class="user-card__preview-status" role="status" hidden></span>
+                    <img data-preview-src="/pages/assets/images/site-previews/vamos-a-praia.png" alt="Prévia completa do site Vamos à praia?" decoding="async">
+                    <noscript><img src="/pages/assets/images/site-previews/vamos-a-praia.png" alt="Prévia completa do site Vamos à praia?" loading="lazy"></noscript>
+                  </span><span class="user-card__preview-caption">Vamos à praia?</span></span>
                 </button>
               </div>
             </article>
             <article class="user-card user-card--with-preview">
               <div class="user-card__project">
-                <div class="user-card__logo"><img src="/pages/assets/images/mahi-mahi-pesca.webp" alt="Logo Mahi-Mahi Pesca"></div>
+                <div class="user-card__logo"><img loading="lazy" decoding="async" src="/pages/assets/images/mahi-mahi-pesca.webp" alt="Logo Mahi-Mahi Pesca"></div>
                 <div class="user-card__copy"><strong>Mahi-Mahi Pesca</strong><span>Loja e guia para a pesca esportiva</span><small>Reúne equipamentos e conteúdo para apoiar o planejamento de cada pescaria.</small></div>
               </div>
               <div class="user-card__actions">
                 <a class="user-card__site" href="https://mahimahipesca.com.br/" target="_blank" rel="noreferrer noopener" aria-label="Abrir o site Mahi-Mahi Pesca"><span aria-hidden="true">↗</span></a>
                 <button class="user-card__preview" type="button" aria-label="Ver prévia do Mahi-Mahi Pesca">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
-                  <span class="user-card__preview-tooltip" role="tooltip"><span class="user-card__preview-viewport"><img src="/pages/assets/images/site-previews/mahi-mahi-pesca.png" alt="Prévia da página inicial do Mahi-Mahi Pesca"></span><span class="user-card__preview-caption">Mahi-Mahi Pesca</span></span>
+                  <span class="user-card__preview-tooltip" role="tooltip"><span class="user-card__preview-viewport">
+                    <span class="user-card__preview-status" role="status" hidden></span>
+                    <img data-preview-src="/pages/assets/images/site-previews/mahi-mahi-pesca.png" alt="Prévia da página inicial do Mahi-Mahi Pesca" decoding="async">
+                    <noscript><img src="/pages/assets/images/site-previews/mahi-mahi-pesca.png" alt="Prévia da página inicial do Mahi-Mahi Pesca" loading="lazy"></noscript>
+                  </span><span class="user-card__preview-caption">Mahi-Mahi Pesca</span></span>
                 </button>
               </div>
             </article>
             <article class="user-card user-card--with-preview">
               <div class="user-card__project">
-                <div class="user-card__logo user-card__logo--detectai"><img src="https://detectai.com.br/assets/assets/images/detectai_logo_oficial.png" alt="Logo DetectAI"></div>
+                <div class="user-card__logo user-card__logo--detectai"><img loading="lazy" decoding="async" src="https://detectai.com.br/assets/assets/images/detectai_logo_oficial.png" alt="Logo DetectAI"></div>
                 <div class="user-card__copy"><strong>DetectAI</strong><span>Detector de metais para objetos perdidos</span><small>Conecta você a detectoristas profissionais para recuperar o que foi perdido.</small></div>
               </div>
               <div class="user-card__actions">
                 <a class="user-card__site" href="https://detectai.com.br/" target="_blank" rel="noreferrer noopener" aria-label="Abrir o site DetectAI"><span aria-hidden="true">↗</span></a>
                 <button class="user-card__preview" type="button" aria-label="Ver prévia do DetectAI">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
-                  <span class="user-card__preview-tooltip" role="tooltip"><span class="user-card__preview-viewport"><img src="/pages/assets/images/site-previews/detectai.png" alt="Prévia completa do site DetectAI"></span><span class="user-card__preview-caption">DetectAI</span></span>
+                  <span class="user-card__preview-tooltip" role="tooltip"><span class="user-card__preview-viewport">
+                    <span class="user-card__preview-status" role="status" hidden></span>
+                    <img data-preview-src="/pages/assets/images/site-previews/detectai.png" alt="Prévia completa do site DetectAI" decoding="async">
+                    <noscript><img src="/pages/assets/images/site-previews/detectai.png" alt="Prévia completa do site DetectAI" loading="lazy"></noscript>
+                  </span><span class="user-card__preview-caption">DetectAI</span></span>
                 </button>
               </div>
             </article>
             <article class="user-card user-card--with-preview">
               <div class="user-card__project">
-                <div class="user-card__logo user-card__logo--swell"><img src="https://ibexgo.app/wp-content/uploads/2026/04/cropped-logo_ibex-192x192.png" alt="Logo ibexGo"></div>
+                <div class="user-card__logo user-card__logo--swell"><img loading="lazy" decoding="async" src="https://ibexgo.app/wp-content/uploads/2026/04/cropped-logo_ibex-192x192.png" alt="Logo ibexGo"></div>
                 <div class="user-card__copy"><strong>Pro Site Turismo</strong><span>Estrutura digital para agências de turismo</span><small>Reúne site, páginas de venda e ferramentas para organizar a divulgação e as vendas.</small></div>
               </div>
               <div class="user-card__actions">
@@ -320,7 +343,11 @@
                 <button class="user-card__preview" type="button" aria-label="Ver prévia do Pro Site Turismo">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
                   <span class="user-card__preview-tooltip" role="tooltip">
-                    <span class="user-card__preview-viewport"><img src="/pages/assets/images/site-previews/ibexgo.png" alt="Prévia completa do Pro Site Turismo"></span>
+                    <span class="user-card__preview-viewport">
+                    <span class="user-card__preview-status" role="status" hidden></span>
+                    <img data-preview-src="/pages/assets/images/site-previews/panel/ibexgo.webp" alt="Prévia completa do Pro Site Turismo" decoding="async">
+                    <noscript><img src="/pages/assets/images/site-previews/panel/ibexgo.webp" alt="Prévia completa do Pro Site Turismo" loading="lazy"></noscript>
+                  </span>
                     <span class="user-card__preview-caption">Pro Site Turismo</span>
                   </span>
                 </button>
@@ -328,14 +355,18 @@
             </article>
             <article class="user-card user-card--with-preview">
               <div class="user-card__project">
-                <div class="user-card__logo user-card__logo--morro"><img src="https://morroexperience.com/wp-content/uploads/2026/07/cropped-sua-logo-1-192x192.png" alt="Logo Morro Experience"></div>
+                <div class="user-card__logo user-card__logo--morro"><img loading="lazy" decoding="async" src="https://morroexperience.com/wp-content/uploads/2026/07/cropped-sua-logo-1-192x192.png" alt="Logo Morro Experience"></div>
                 <div class="user-card__copy"><strong>Morro Experience</strong><span>Passeios e experiências em Morro de São Paulo</span><small>Integra a tábua de maré ao planejamento de atividades e da viagem.</small></div>
               </div>
               <div class="user-card__actions">
                 <a class="user-card__site" href="https://morroexperience.com/tabua-da-mare/" target="_blank" rel="noreferrer noopener" aria-label="Abrir o site Morro Experience"><span aria-hidden="true">↗</span></a>
                 <button class="user-card__preview" type="button" aria-label="Ver prévia do Morro Experience">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
-                  <span class="user-card__preview-tooltip" role="tooltip"><span class="user-card__preview-viewport"><img src="/pages/assets/images/site-previews/morro-experience.png" alt="Prévia completa do site Morro Experience"></span><span class="user-card__preview-caption">Morro Experience</span></span>
+                  <span class="user-card__preview-tooltip" role="tooltip"><span class="user-card__preview-viewport">
+                    <span class="user-card__preview-status" role="status" hidden></span>
+                    <img data-preview-src="/pages/assets/images/site-previews/panel/morro-experience.webp" alt="Prévia completa do site Morro Experience" decoding="async">
+                    <noscript><img src="/pages/assets/images/site-previews/panel/morro-experience.webp" alt="Prévia completa do site Morro Experience" loading="lazy"></noscript>
+                  </span><span class="user-card__preview-caption">Morro Experience</span></span>
                 </button>
               </div>
             </article>
@@ -369,121 +400,6 @@
 
     ${ footer }
 
-    <script>
-      const { createApp } = PetiteVue;
-      const endpointOptions = [
-        {
-          title: 'Estados disponíveis',
-          path: '/api/v2/states'
-        },
-        {
-          title: 'Portos por estado',
-          path: '/api/v2/harbor_names/pb'
-        },
-        {
-          title: 'Dados do porto',
-          path: '/api/v2/harbors/[pb01]'
-        },
-        {
-          title: 'Tábua de maré',
-          path: '/api/v2/tabua-mare/pb01/1/[1,2,3]'
-        },
-        {
-          title: 'Tábua mais próxima',
-          path: '/api/v2/geo-tabua-mare/[-7.11509,-34.864]/pb/1/[1,2,3]'
-        },
-        {
-          title: 'Porto mais próximo no estado',
-          path: '/api/v2/nearested-harbor/pb/[-7.11509,-34.864]'
-        },
-        {
-          title: 'Porto mais próximo',
-          path: '/api/v2/nearest-harbor-independent-state/[-7.11509,-34.864]'
-        }
-      ];
-      createApp({
-        billing: 'monthly',
-        endpoints: endpointOptions,
-        selectedEndpoint: endpointOptions[0],
-        requestState: 'idle',
-        responseText: '{\n  "pronto": true,\n  "mensagem": "Clique em Executar para consultar a API"\n}',
-        statusLabel: 'pronto',
-        responseTimeLabel: 'tempo —',
-        tideFrame: 0,
-        tideOffset: 0,
-        tideLastFrame: 0,
-        tideSettlingAt: 0,
-        selectEndpoint(endpoint, event) {
-          this.selectedEndpoint = endpoint;
-          this.requestState = 'idle';
-          this.statusLabel = 'pronto';
-          this.responseText = '{\n  "pronto": true,\n  "mensagem": "Clique em Executar para consultar a API"\n}';
-          this.responseTimeLabel = 'tempo —';
-          cancelAnimationFrame(this.tideFrame);
-          this.tideLastFrame = 0;
-          this.tideSettlingAt = 0;
-          event.currentTarget.closest('details').open = false;
-        },
-        startTide() {
-          cancelAnimationFrame(this.tideFrame);
-          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-          this.tideLastFrame = 0;
-          this.tideSettlingAt = 0;
-          this.tideFrame = requestAnimationFrame((now) => this.moveTide(now));
-        },
-        moveTide(now) {
-          const elapsed = this.tideLastFrame ? Math.min(now - this.tideLastFrame, 32) : 0;
-          const settlingProgress = this.tideSettlingAt
-            ? Math.min((now - this.tideSettlingAt) / 2400, 1)
-            : 0;
-          const speed = this.tideSettlingAt ? Math.pow(1 - settlingProgress, 3) : 1;
-          this.tideOffset += elapsed * speed;
-          this.tideLastFrame = now;
 
-          const waves = document.querySelectorAll('.tide-wave');
-          if (waves.length === 3) {
-            waves[0].style.backgroundPositionX = (-this.tideOffset * 0.2) + 'px';
-            waves[1].style.backgroundPositionX = (this.tideOffset * 0.28) + 'px';
-            waves[2].style.backgroundPositionX = (-this.tideOffset * 0.16) + 'px';
-          }
-          const boat = document.querySelector('.tide-boat');
-          if (boat) {
-            const bob = Math.sin(this.tideOffset / 115);
-            boat.style.setProperty('--tide-bob', (-1 - bob * 3) + 'px');
-            boat.style.setProperty('--tide-roll', (bob * 3) + 'deg');
-          }
-
-          if (settlingProgress < 1) {
-            this.tideFrame = requestAnimationFrame((nextNow) => this.moveTide(nextNow));
-          }
-        },
-        settleTide() {
-          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-          this.tideSettlingAt = performance.now();
-        },
-        async runDemo() {
-          const startedAt = performance.now();
-          this.requestState = 'loading';
-          this.statusLabel = 'consultando';
-          this.responseTimeLabel = 'tempo …';
-          this.responseText = '{\n  "carregando": true\n}';
-          requestAnimationFrame(() => this.startTide());
-          try {
-            const response = await fetch(this.selectedEndpoint.path, { credentials: 'same-origin' });
-            const body = await response.json();
-            this.responseText = JSON.stringify(body, null, 2);
-            this.requestState = response.ok ? 'success' : 'error';
-            this.statusLabel = response.ok ? response.status + ' sucesso' : response.status + ' erro';
-          } catch (error) {
-            this.requestState = 'error';
-            this.statusLabel = 'falha de rede';
-            this.responseText = JSON.stringify({ error: { message: error.message } }, null, 2);
-          } finally {
-            this.responseTimeLabel = 'tempo ' + Math.max(1, Math.round(performance.now() - startedAt)) + ' ms';
-            requestAnimationFrame(() => this.settleTide());
-          }
-        }
-      }).mount();
-    </script>
   </body>
 </html>

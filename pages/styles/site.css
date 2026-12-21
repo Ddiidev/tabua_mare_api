@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @source "../*.html";
+@source "../assets/js/home.js";
 
 /* Fonte editavel. Gere pages/assets/css/*.css com `npm run css:build`. */
 /* ===== TEMA MARITIMO ===== */
@@ -4184,7 +4185,7 @@ h4,
 }
 
 .user-card__preview:hover .user-card__preview-tooltip,
-.user-card__preview:focus-visible .user-card__preview-tooltip {
+.user-card__preview:focus .user-card__preview-tooltip {
   visibility: visible;
   opacity: 1;
   transform: translateY(0);
@@ -4215,6 +4216,35 @@ h4,
   border-radius: 999px;
   background: rgb(255 255 255 / 72%);
   background-clip: content-box;
+}
+
+main .home-hero a.carbon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid #a5c9ac;
+  border-radius: 999px;
+  color: #214d2d;
+  background: #ebf7ed;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+main .home-hero a.carbon-badge:hover,
+main .home-hero a.carbon-badge:focus {
+  color: #214d2d;
+  text-decoration: underline;
+}
+
+.user-card__preview-status:not([hidden]) {
+  display: block;
+  padding: 0.65rem;
+}
+
+.user-card__preview-viewport img:not([src]) {
+  display: none;
 }
 
 .user-card__preview-viewport img {
