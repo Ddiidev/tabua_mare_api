@@ -4243,6 +4243,7 @@ main .home-hero a.carbon-badge:focus {
   padding: 0.65rem;
 }
 
+.user-card__preview-viewport img[hidden],
 .user-card__preview-viewport img:not([src]) {
   display: none;
 }
@@ -4252,6 +4253,20 @@ main .home-hero a.carbon-badge:focus {
   width: 100%;
 }
 
+.user-card__preview--zoom .user-card__preview-tooltip {
+  width: min(720px, calc(100vw - 3rem));
+}
+
+.user-card__preview--zoom .user-card__preview-viewport {
+  overflow: auto;
+  touch-action: auto;
+}
+
+.user-card__preview--zoom .user-card__preview-viewport img {
+  width: 1080px;
+  max-width: none;
+}
+
 .user-card__preview-caption {
   padding: 0 0.1rem;
   font-size: 0.72rem;
@@ -4259,6 +4274,10 @@ main .home-hero a.carbon-badge:focus {
 }
 
 @media (max-width: 767px) {
+  .user-card__preview--zoom .user-card__preview-tooltip {
+    width: calc(100vw - 5rem);
+  }
+
   .users-grid {
     grid-template-columns: 1fr;
   }

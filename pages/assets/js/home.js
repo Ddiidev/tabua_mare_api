@@ -1,10 +1,20 @@
+function retryAssetUrl(source) {
+  const url = new URL(source, document.baseURI);
+  url.searchParams.set("retry", String(Date.now()));
+  return url.href;
+}
+
 for (const button of document.querySelectorAll(".user-card__preview")) {
   const image = button.querySelector("[data-preview-src]");
   const status = button.querySelector(".user-card__preview-status");
 
+  let attempts = 0;
+
   function loadPreview() {
     if (image.hasAttribute("src")) return;
 
+    attempts = 0;
+    image.hidden = true;
     status.textContent = "Carregando prévia…";
     status.hidden = false;
     image.src = image.dataset.previewSrc;
@@ -18,16 +28,42 @@ for (const button of document.querySelectorAll(".user-card__preview")) {
   });
 
   image.addEventListener("load", () => {
+    image.hidden = false;
     status.hidden = true;
+
+    if (button.classList.contains("user-card__preview--zoom")) {
+      const viewport = image.parentElement;
+      viewport.scrollLeft = Math.min((viewport.scrollWidth - viewport.clientWidth) / 2, image.clientWidth / 5);
+    }
   });
 
   image.addEventListener("error", () => {
+    if (attempts === 0) {
+      attempts++;
+      image.src = retryAssetUrl(image.dataset.previewSrc);
+      return;
+    }
+    if (attempts === 1 && image.dataset.previewFallback) {
+      attempts++;
+      image.src = image.dataset.previewFallback;
+      return;
+    }
+
     image.removeAttribute("src");
     status.textContent = "Não foi possível carregar a prévia. Tente novamente.";
   });
 }
 
-mountTideConsole();
+if (typeof window.PetiteVue?.createApp === "function") {
+  mountTideConsole();
+} else {
+  const retry = document.createElement("script");
+  retry.src = retryAssetUrl(document.getElementById("home-petite-vue").src);
+  retry.addEventListener("load", () => {
+    if (typeof window.PetiteVue?.createApp === "function") mountTideConsole();
+  }, { once: true });
+  document.head.append(retry);
+}
 
 function mountTideConsole() {
   const { createApp } = PetiteVue;

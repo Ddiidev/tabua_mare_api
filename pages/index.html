@@ -6,7 +6,7 @@
     ${ og }
     <title>${ page_title }</title>
     <link rel="icon" type="image/png" href="/pages/assets/favicon-192x192.png" />
-    <link rel="stylesheet" href="/pages/assets/css/home.css" />
+    <link rel="stylesheet" href="/pages/assets/css/home.css?v=2" />
     <style>
       [v-cloak] { visibility: hidden; }
       .billing-switch {
@@ -83,8 +83,8 @@
     </style>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Kode+Mono:wght@400;600&amp;family=Spectral:wght@600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media = 'all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Kode+Mono:wght@400;600&amp;family=Spectral:wght@600;700&amp;display=swap" rel="stylesheet" /></noscript>
-    <script defer data-cfasync="false" src="/pages/assets/vendor/petite-vue-0.4.1.iife.js"></script>
-    <script defer data-cfasync="false" src="/pages/assets/js/home.js"></script>
+    <script id="home-petite-vue" defer data-cfasync="false" src="/pages/assets/vendor/petite-vue-0.4.1.iife.js"></script>
+    <script defer data-cfasync="false" src="/pages/assets/js/home.js?v=2"></script>
   </head>
   <body v-scope>
     ${ navbar }
@@ -110,19 +110,19 @@
           <p class="home-hero__legal"><a href="/privacidade">Política de privacidade</a><span aria-hidden="true">·</span><a href="/termos">Termos de serviço</a></p>
         </div>
 
-        <section id="console" class="tide-console" data-ui="tide-console" v-cloak :class="'is-' + requestState" aria-labelledby="console-title">
+        <section id="console" class="tide-console" data-ui="tide-console" :class="'is-' + requestState" aria-labelledby="console-title">
           <header class="tide-console__header">
             <div class="console-dots" aria-hidden="true"><span></span><span></span><span></span></div>
             <span id="console-title">requisição ao vivo</span>
-            <span class="console-status">{{ statusLabel }}</span>
+            <span class="console-status" v-text="statusLabel">disponível</span>
           </header>
-          <div class="tide-console__request">
+          <form class="tide-console__request" action="/api/v2/states" method="get" @submit.prevent="runDemo">
             <details class="endpoint-picker">
               <summary aria-label="Escolher endpoint de teste">
-                <span class="endpoint-picker__title">{{ selectedEndpoint.title }}</span>
-                <span class="endpoint-picker__route"><b>GET</b><code>{{ selectedEndpoint.path }}</code></span>
+                <span class="endpoint-picker__title" v-text="selectedEndpoint.title">Estados disponíveis</span>
+                <span class="endpoint-picker__route"><b>GET</b><code v-text="selectedEndpoint.path">/api/v2/states</code></span>
               </summary>
-              <div class="endpoint-picker__menu" role="listbox" aria-label="Endpoints disponíveis">
+              <div class="endpoint-picker__menu" v-cloak role="listbox" aria-label="Endpoints disponíveis">
                 <button
                   v-for="endpoint in endpoints"
                   type="button"
@@ -137,20 +137,18 @@
                 </button>
               </div>
             </details>
-            <button type="button" class="console-run" @click="runDemo" :disabled="requestState === 'loading'">
-              {{ requestState === 'loading' ? 'Consultando…' : 'Executar' }}
-            </button>
-          </div>
+            <button type="submit" class="console-run" :disabled="requestState === 'loading'" v-text="requestState === 'loading' ? 'Consultando…' : 'Executar'">Executar</button>
+          </form>
           <div class="tide-track" aria-hidden="true">
             <span class="tide-wave tide-wave--back"></span>
             <span class="tide-wave tide-wave--middle"></span>
             <span class="tide-wave tide-wave--front"></span>
             <span class="tide-boat"></span>
           </div>
-          <pre class="tide-console__response" aria-live="polite"><code>{{ responseText }}</code></pre>
+          <pre class="tide-console__response" aria-live="polite"><code v-text="responseText">Clique em Executar para abrir os estados disponíveis em JSON.</code></pre>
           <footer class="tide-console__footer">
             <span>Nenhuma API key enviada</span>
-            <span aria-live="polite">{{ responseTimeLabel }}</span>
+            <span aria-live="polite" v-text="responseTimeLabel">tempo —</span>
             <span>JSON</span>
           </footer>
         </section>
@@ -250,7 +248,7 @@
           <div class="users-grid">
             <article class="user-card user-card--with-preview">
               <div class="user-card__project">
-                <div class="user-card__logo user-card__logo--drone"><img loading="lazy" decoding="async" src="https://droneskull.com.br/img/logo.png" alt="Logo Drone Skull"></div>
+                <div class="user-card__logo user-card__logo--drone"><img loading="lazy" decoding="async" src="/pages/assets/images/drone-skull-logo.webp" alt="Logo Drone Skull"></div>
                 <div class="user-card__copy"><strong>Drone Skull</strong><span>Produção aérea cinematográfica</span><small>Dados para planejar cada voo com mais contexto.</small></div>
               </div>
               <div class="user-card__actions">
@@ -259,8 +257,8 @@
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
                   <span class="user-card__preview-tooltip" role="tooltip"><span class="user-card__preview-viewport">
                     <span class="user-card__preview-status" role="status" hidden></span>
-                    <img data-preview-src="/pages/assets/images/site-previews/panel/drone-skull.webp" alt="Prévia completa do site Drone Skull" decoding="async">
-                    <noscript><img src="/pages/assets/images/site-previews/panel/drone-skull.webp" alt="Prévia completa do site Drone Skull" loading="lazy"></noscript>
+                    <img data-preview-src="/pages/assets/images/site-previews/panel/drone-skull.webp" data-preview-fallback="/pages/assets/images/site-previews/panel/drone-skull.jpg" alt="Prévia completa do site Drone Skull" decoding="async">
+                    <noscript><img src="/pages/assets/images/site-previews/panel/drone-skull.jpg" alt="Prévia completa do site Drone Skull" loading="lazy"></noscript>
                   </span><span class="user-card__preview-caption">Drone Skull</span></span>
                 </button>
               </div>
@@ -276,8 +274,8 @@
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
                   <span class="user-card__preview-tooltip" role="tooltip"><span class="user-card__preview-viewport">
                     <span class="user-card__preview-status" role="status" hidden></span>
-                    <img data-preview-src="/pages/assets/images/site-previews/panel/ondina.webp" alt="Prévia completa do Ondina" decoding="async">
-                    <noscript><img src="/pages/assets/images/site-previews/panel/ondina.webp" alt="Prévia completa do Ondina" loading="lazy"></noscript>
+                    <img data-preview-src="/pages/assets/images/site-previews/panel/ondina.webp" data-preview-fallback="/pages/assets/images/site-previews/panel/ondina.jpg" alt="Prévia completa do Ondina" decoding="async">
+                    <noscript><img src="/pages/assets/images/site-previews/panel/ondina.jpg" alt="Prévia completa do Ondina" loading="lazy"></noscript>
                   </span><span class="user-card__preview-caption">Swell Check</span></span>
                 </button>
               </div>
@@ -289,7 +287,7 @@
               </div>
               <div class="user-card__actions">
                 <a class="user-card__site" href="https://vamosapraia.com.br/" target="_blank" rel="noreferrer noopener" aria-label="Abrir o site Vamos à praia?"><span aria-hidden="true">↗</span></a>
-                <button class="user-card__preview" type="button" aria-label="Ver prévia do Vamos à praia?">
+                <button class="user-card__preview user-card__preview--zoom" type="button" aria-label="Ver prévia do Vamos à praia?">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
                   <span class="user-card__preview-tooltip" role="tooltip"><span class="user-card__preview-viewport">
                     <span class="user-card__preview-status" role="status" hidden></span>
@@ -318,7 +316,7 @@
             </article>
             <article class="user-card user-card--with-preview">
               <div class="user-card__project">
-                <div class="user-card__logo user-card__logo--detectai"><img loading="lazy" decoding="async" src="https://detectai.com.br/assets/assets/images/detectai_logo_oficial.png" alt="Logo DetectAI"></div>
+                <div class="user-card__logo user-card__logo--detectai"><img loading="lazy" decoding="async" src="/pages/assets/images/detectai-logo.webp" alt="Logo DetectAI"></div>
                 <div class="user-card__copy"><strong>DetectAI</strong><span>Detector de metais para objetos perdidos</span><small>Conecta você a detectoristas profissionais para recuperar o que foi perdido.</small></div>
               </div>
               <div class="user-card__actions">
@@ -345,8 +343,8 @@
                   <span class="user-card__preview-tooltip" role="tooltip">
                     <span class="user-card__preview-viewport">
                     <span class="user-card__preview-status" role="status" hidden></span>
-                    <img data-preview-src="/pages/assets/images/site-previews/panel/ibexgo.webp" alt="Prévia completa do Pro Site Turismo" decoding="async">
-                    <noscript><img src="/pages/assets/images/site-previews/panel/ibexgo.webp" alt="Prévia completa do Pro Site Turismo" loading="lazy"></noscript>
+                    <img data-preview-src="/pages/assets/images/site-previews/panel/ibexgo.webp" data-preview-fallback="/pages/assets/images/site-previews/panel/ibexgo.jpg" alt="Prévia completa do Pro Site Turismo" decoding="async">
+                    <noscript><img src="/pages/assets/images/site-previews/panel/ibexgo.jpg" alt="Prévia completa do Pro Site Turismo" loading="lazy"></noscript>
                   </span>
                     <span class="user-card__preview-caption">Pro Site Turismo</span>
                   </span>
@@ -364,8 +362,8 @@
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
                   <span class="user-card__preview-tooltip" role="tooltip"><span class="user-card__preview-viewport">
                     <span class="user-card__preview-status" role="status" hidden></span>
-                    <img data-preview-src="/pages/assets/images/site-previews/panel/morro-experience.webp" alt="Prévia completa do site Morro Experience" decoding="async">
-                    <noscript><img src="/pages/assets/images/site-previews/panel/morro-experience.webp" alt="Prévia completa do site Morro Experience" loading="lazy"></noscript>
+                    <img data-preview-src="/pages/assets/images/site-previews/panel/morro-experience.webp" data-preview-fallback="/pages/assets/images/site-previews/panel/morro-experience.jpg" alt="Prévia completa do site Morro Experience" decoding="async">
+                    <noscript><img src="/pages/assets/images/site-previews/panel/morro-experience.jpg" alt="Prévia completa do site Morro Experience" loading="lazy"></noscript>
                   </span><span class="user-card__preview-caption">Morro Experience</span></span>
                 </button>
               </div>
