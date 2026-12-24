@@ -131,13 +131,18 @@
           <p>Retorna os portos de um estado específico.</p>
 
           <div class="endpoint-url">
-            <strong>GET</strong> /api/v2/harbor_names/{state}
+            <strong>GET</strong> /api/v2/harbor_names/{state}[?year={year}]
           </div>
 
           <div class="endpoint-params">
             <div class="param-group">
               <label for="state-input">Estado (sigla em minúsculo):</label>
               <input id="state-input" type="text" v-model="inputs.state" placeholder="ex: pb, sp, rj" maxlength="2" />
+            </div>
+            <div class="param-group">
+              <label for="state-year-input">Ano (opcional)</label>
+              <input id="state-year-input" type="text" inputmode="numeric" v-model.trim="years.harbors" placeholder="Ano atual" aria-describedby="state-year-help" />
+              <small id="state-year-help">A partir de 2024</small>
             </div>
           </div>
 
@@ -168,7 +173,7 @@
           </p>
 
           <div class="endpoint-url">
-            <strong>GET</strong> /api/v2/harbors/{ids}
+            <strong>GET</strong> /api/v2/harbors/{ids}[?year={year}]
           </div>
 
           <div class="endpoint-params">
@@ -176,6 +181,11 @@
               <label for="harbor-id-input">IDs dos Portos:</label>
               <input id="harbor-id-input" type="text" v-model="inputs.harborId" placeholder="ex: pb01, pe02" />
               <small>Digite os IDs separados por vírgula (ex: pb01,pe02)</small>
+            </div>
+            <div class="param-group">
+              <label for="harbor-id-year-input">Ano (opcional)</label>
+              <input id="harbor-id-year-input" type="text" inputmode="numeric" v-model.trim="years.harborById" placeholder="Ano atual" aria-describedby="harbor-id-year-help" />
+              <small id="harbor-id-year-help">A partir de 2024</small>
             </div>
           </div>
 
@@ -208,7 +218,7 @@
           </p>
 
           <div class="endpoint-url">
-            <strong>GET</strong> /api/v2/tabua-mare/{harbor}/{month}/{days}
+            <strong>GET</strong> /api/v2/tabua-mare/{harbor}/{month}/{days}[?year={year}]
           </div>
 
           <div class="endpoint-params">
@@ -226,6 +236,11 @@
               <label for="days-input">Dias:</label>
               <input id="days-input" type="text" v-model="inputs.days" placeholder="ex: 1,30,27 ou 1,3-13" />
               <small>Digite os dias (ex: 1,30,27 ou 1-5)</small>
+            </div>
+            <div class="param-group">
+              <label for="tide-year-input">Ano (opcional)</label>
+              <input id="tide-year-input" type="text" inputmode="numeric" v-model.trim="years.tabuaMare" placeholder="Ano atual" aria-describedby="tide-year-help" />
+              <small id="tide-year-help">A partir de 2024</small>
             </div>
           </div>
 
@@ -254,7 +269,7 @@
           <p>Retorna o porto mais próximo dentro do estado informado.</p>
 
           <div class="endpoint-url">
-            <strong>GET</strong> /api/v2/nearested-harbor/{state}/{lat_lng}
+            <strong>GET</strong> /api/v2/nearested-harbor/{state}/{lat_lng}[?year={year}]
           </div>
 
           <div class="endpoint-params">
@@ -265,6 +280,11 @@
             <div class="param-group">
               <label for="latlng-nearested-input">Lat/Lng:</label>
               <input id="latlng-nearested-input" type="text" v-model="inputs.latLngNearestedState" placeholder="ex: [-7.11509,-34.864]" />
+            </div>
+            <div class="param-group">
+              <label for="nearest-state-year-input">Ano (opcional)</label>
+              <input id="nearest-state-year-input" type="text" inputmode="numeric" v-model.trim="years.nearestedState" placeholder="Ano atual" aria-describedby="nearest-state-year-help" />
+              <small id="nearest-state-year-help">A partir de 2024</small>
             </div>
           </div>
 
@@ -295,13 +315,18 @@
           <p>Retorna o porto mais próximo sem restringir por estado.</p>
 
           <div class="endpoint-url">
-            <strong>GET</strong> /api/v2/nearest-harbor-independent-state/{lat_lng}
+            <strong>GET</strong> /api/v2/nearest-harbor-independent-state/{lat_lng}[?year={year}]
           </div>
 
           <div class="endpoint-params">
             <div class="param-group">
               <label for="latlng-independent-input">Lat/Lng:</label>
               <input id="latlng-independent-input" type="text" v-model="inputs.latLngIndependent" placeholder="ex: [-7.11509,-34.864]" />
+            </div>
+            <div class="param-group">
+              <label for="nearest-year-input">Ano (opcional)</label>
+              <input id="nearest-year-input" type="text" inputmode="numeric" v-model.trim="years.nearestedIndependent" placeholder="Ano atual" aria-describedby="nearest-year-help" />
+              <small id="nearest-year-help">A partir de 2024</small>
             </div>
           </div>
 
@@ -332,7 +357,7 @@
           <p>Obtém a tábua de maré usando coordenadas e estado.</p>
 
           <div class="endpoint-url">
-            <strong>GET</strong> /api/v2/geo-tabua-mare/{lat_lng}/{state}/{month}/{days}
+            <strong>GET</strong> /api/v2/geo-tabua-mare/{lat_lng}/{state}/{month}/{days}[?year={year}]
           </div>
 
           <div class="endpoint-params">
@@ -351,6 +376,11 @@
             <div class="param-group">
               <label for="days-geo-input">Dias:</label>
               <input id="days-geo-input" type="text" v-model="inputs.daysGeo" placeholder="ex: 1,3-13" />
+            </div>
+            <div class="param-group">
+              <label for="geo-tide-year-input">Ano (opcional)</label>
+              <input id="geo-tide-year-input" type="text" inputmode="numeric" v-model.trim="years.geoTabuaGeo" placeholder="Ano atual" aria-describedby="geo-tide-year-help" />
+              <small id="geo-tide-year-help">A partir de 2024</small>
             </div>
           </div>
 
@@ -461,7 +491,19 @@
         daysGeo: '',
         usageApiKey: '',
       },
+      years: {
+        harbors: '',
+        harborById: '',
+        tabuaMare: '',
+        nearestedState: '',
+        nearestedIndependent: '',
+        geoTabuaGeo: '',
+      },
       error: '',
+
+      withYear(path, year) {
+        return year ? path + '?' + new URLSearchParams({ year }).toString() : path;
+      },
 
       async callStatesAPI() {
         this.loading.states = true;
@@ -489,7 +531,8 @@
         this.loading.tabuaMare = true;
         this.error = '';
         try {
-          const response = await fetch(`/api/v2/tabua-mare/${this.inputs.harbor.toLowerCase()}/${this.inputs.month}/[${this.inputs.days}]`);
+          const path = `/api/v2/tabua-mare/${this.inputs.harbor.toLowerCase()}/${this.inputs.month}/[${this.inputs.days}]`;
+          const response = await fetch(this.withYear(path, this.years.tabuaMare));
           const data = await response.json();
           this.responses.tabuaMare = JSON.stringify(data, null, 2);
 
@@ -513,7 +556,7 @@
         this.error = '';
 
         try {
-          const response = await fetch(`/api/v2/harbor_names/${this.inputs.state.toLowerCase()}`);
+          const response = await fetch(this.withYear(`/api/v2/harbor_names/${this.inputs.state.toLowerCase()}`, this.years.harbors));
           const data = await response.json();
           this.responses.harbors = JSON.stringify(data, null, 2);
 
@@ -550,7 +593,7 @@
 
         try {
           const formattedIds = ids.join(',');
-          const url = `/api/v2/harbors/[${formattedIds}]`;
+          const url = this.withYear(`/api/v2/harbors/[${formattedIds}]`, this.years.harborById);
 
           const response = await fetch(url);
           const data = await response.json();
@@ -641,7 +684,8 @@
         this.loading.nearestedState = true
         this.error = ''
         try {
-          const response = await fetch(`/api/v2/nearested-harbor/${this.inputs.stateNearested.toLowerCase()}/${this.inputs.latLngNearestedState}`)
+          const path = `/api/v2/nearested-harbor/${this.inputs.stateNearested.toLowerCase()}/${this.inputs.latLngNearestedState}`
+          const response = await fetch(this.withYear(path, this.years.nearestedState))
           const data = await response.json()
           this.responses.nearestedState = JSON.stringify(data, null, 2)
           this.$nextTick(() => { if (typeof Prism !== 'undefined') { Prism.highlightAll() } })
@@ -656,7 +700,7 @@
         this.loading.nearestIndependent = true
         this.error = ''
         try {
-          const response = await fetch(`/api/v2/nearest-harbor-independent-state/${this.inputs.latLngIndependent}`)
+          const response = await fetch(this.withYear(`/api/v2/nearest-harbor-independent-state/${this.inputs.latLngIndependent}`, this.years.nearestedIndependent))
           const data = await response.json()
           this.responses.nearestIndependent = JSON.stringify(data, null, 2)
           this.$nextTick(() => { if (typeof Prism !== 'undefined') { Prism.highlightAll() } })
@@ -671,7 +715,8 @@
         this.loading.geoTabuaGeo = true
         this.error = ''
         try {
-          const response = await fetch(`/api/v2/geo-tabua-mare/${this.inputs.latLngGeo}/${this.inputs.stateGeo.toLowerCase()}/${this.inputs.monthGeo}/[${this.inputs.daysGeo}]`)
+          const path = `/api/v2/geo-tabua-mare/${this.inputs.latLngGeo}/${this.inputs.stateGeo.toLowerCase()}/${this.inputs.monthGeo}/[${this.inputs.daysGeo}]`
+          const response = await fetch(this.withYear(path, this.years.geoTabuaGeo))
           const data = await response.json()
           this.responses.geoTabuaGeo = JSON.stringify(data, null, 2)
           this.$nextTick(() => { if (typeof Prism !== 'undefined') { Prism.highlightAll() } })

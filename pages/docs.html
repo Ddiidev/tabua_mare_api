@@ -318,7 +318,7 @@ fetch('${url_env}/api/v2/states', {
             </p>
 
             <div class="endpoint-url">
-              <strong>GET</strong> /api/v2/harbor_names/{state}
+              <strong>GET</strong> /api/v2/harbor_names/{state}[?year={year}]
             </div>
 
             <h4>Parâmetros:</h4>
@@ -327,12 +327,13 @@ fetch('${url_env}/api/v2/states', {
                 <strong>state</strong> (string): Sigla do estado em
                 minúsculo (ex: sp, rj, sc, pb)
               </li>
+              <li><code>year</code> (inteiro, opcional, na query string). Use um ano a partir de 2024. Se omitido, a API usa o ano atual.</li>
             </ul>
 
             <h4>Exemplo de requisição:</h4>
             <div class="code-block">
               <pre><code># Listar portos da Paraíba
-curl -X GET "${url_env}/api/v2/harbor_names/pb"</code></pre>
+curl -X GET "${url_env}/api/v2/harbor_names/pb?year=2025"</code></pre>
             </div>
 
             <h4>Exemplo de resposta:</h4>
@@ -340,7 +341,7 @@ curl -X GET "${url_env}/api/v2/harbor_names/pb"</code></pre>
               <pre><code class="language-json">{
   "data": [
     {
-      "id": 27,
+      "id": "pb01",
       "year": 2025,
       "harbor_name": "PORTO DE CABEDELO (ESTADO DA PARAÍBA)",
       "data_collection_institution": "DNPVN"
@@ -364,7 +365,7 @@ curl -X GET "${url_env}/api/v2/harbor_names/pb"</code></pre>
             </p>
 
             <div class="endpoint-url">
-              <strong>GET</strong> /api/v2/harbors/{ids}
+              <strong>GET</strong> /api/v2/harbors/{ids}[?year={year}]
             </div>
 
             <h4>Parâmetros:</h4>
@@ -372,12 +373,13 @@ curl -X GET "${url_env}/api/v2/harbor_names/pb"</code></pre>
               <li>
                 <strong>ids</strong> (string): IDs dos portos (ex: [pb01, pe02])
               </li>
+              <li><code>year</code> (inteiro, opcional, na query string). Use um ano a partir de 2024. Se omitido, a API usa o ano atual.</li>
             </ul>
 
             <h4>Exemplo de requisição:</h4>
             <div class="code-block">
               <pre><code># Obter informações do porto pb01
-curl -X GET "${url_env}/api/v2/harbors/[pb01]"</code></pre>
+curl -g -X GET "${url_env}/api/v2/harbors/[pb01]?year=2025"</code></pre>
             </div>
 
             <h4>Exemplo de resposta:</h4>
@@ -385,22 +387,24 @@ curl -X GET "${url_env}/api/v2/harbors/[pb01]"</code></pre>
               <pre><code class="language-json">{
   "data": [
     {
-      "id": 1,
-      "harbor_name": "PORTO DE MACEIÓ (ESTADO DE ALAGOAS)",
-      "state": "al",
+      "id": "pb01",
+      "year": 2025,
+      "harbor_name": "PORTO DE CABEDELO (ESTADO DA PARAÍBA)",
+      "state": "pb",
       "timezone": "UTC -03.0",
-      "card": "921",
+      "card": "830",
       "geo_location": [
         {
-          "lat": "-9.683333333333334",
-          "lng": "-35.71666666666667",
-          "decimal_lat": "09° 41' S",
-          "decimal_lng": "35° 43'.5 W",
+          "lat": "-6.97",
+          "lng": "-34.833333333333336",
+          "decimal_lat": "06° 58'.2 S",
+          "decimal_lng": "34° 50'.4 W",
           "lat_direction": "s",
           "lng_direction": "w"
         }
       ],
-      "mean_level": 1.15999999854
+      "data_collection_institution": "DNPVN",
+      "mean_level": 1.33
     }
   ],
   "total": 1
@@ -423,7 +427,7 @@ curl -X GET "${url_env}/api/v2/harbors/[pb01]"</code></pre>
             </p>
 
             <div class="endpoint-url">
-              <strong>GET</strong> /api/v2/tabua-mare/{harbor}/{month}/{days}
+              <strong>GET</strong> /api/v2/tabua-mare/{harbor}/{month}/{days}[?year={year}]
             </div>
 
             <h4>Parâmetros:</h4>
@@ -434,77 +438,101 @@ curl -X GET "${url_env}/api/v2/harbors/[pb01]"</code></pre>
                 <strong>days</strong> (string): Array de dias no formato
                 "[1,2,10-30]", dias específicos separados por vírgula (ex: 1,30,27) e/ou um período (ex: 1,5-13).
               </li>
+              <li><code>year</code> (inteiro, opcional, na query string). Use um ano a partir de 2024. Se omitido, a API usa o ano atual.</li>
             </ul>
 
             <h4>Exemplo de requisição:</h4>
             <div class="code-block">
               <pre><code># Obter tábua de maré do porto pb01
-curl -X GET "${url_env}/api/v2/tabua-mare/pb01/1/[1,2,3]"</code></pre>
+curl -g -X GET "${url_env}/api/v2/tabua-mare/pb01/1/[1,2,3]?year=2025"</code></pre>
             </div>
 
             <h4>Exemplo de resposta:</h4>
             <div class="code-block">
               <pre><code class="language-json">{
-    "data": [
+  "data": [
+    {
+      "id": "pb01",
+      "year": 2025,
+      "harbor_name": "PORTO DE CABEDELO (ESTADO DA PARAÍBA)",
+      "state": "pb",
+      "timezone": "UTC -03.0",
+      "card": "830",
+      "data_collection_institution": "DNPVN",
+      "mean_level": 1.33,
+      "months": [
         {
-            "year": 2025,
-            "harbor_name": "PORTO DE MACEIÓ (ESTADO DE ALAGOAS)",
-            "state": "al",
-            "timezone": "UTC -03.0",
-            "card": "921",
-            "data_collection_institution": "DHN",
-            "mean_level": 1.1599999666213989,
-            "months": [
+          "month_name": "Janeiro",
+          "month": 1,
+          "days": [
+            {
+              "weekday_name": "quarta",
+              "day": 1,
+              "hours": [
                 {
-                    "month_name": "Janeiro",
-                    "month": 1,
-                    "days": [
-                        {
-                            "weekday_name": "sexta",
-                            "day": 3,
-                            "hours": [
-                                {
-                                    "hour": "06:01:00",
-                                    "level": 1.8700000047683716
-                                },
-                                {
-                                    "hour": "12:04:00",
-                                    "level": 0.34999999403953552
-                                },
-                                {
-                                    "hour": "18:14:00",
-                                    "level": 1.9900000095367432
-                                }
-                            ]
-                        },
-                        {
-                            "weekday_name": "segunda",
-                            "day": 6,
-                            "hours": [
-                                {
-                                    "hour": "02:23:00",
-                                    "level": 0.43000000715255737
-                                },
-                                {
-                                    "hour": "08:32:00",
-                                    "level": 1.6599999666213989
-                                },
-                                {
-                                    "hour": "14:47:00",
-                                    "level": 0.56000000238418579
-                                },
-                                {
-                                    "hour": "20:55:00",
-                                    "level": 1.809999942779541
-                                }
-                            ]
-                        }
-                    ]
+                  "hour": "05:16:00",
+                  "level": 2.13
+                },
+                {
+                  "hour": "11:12:00",
+                  "level": 0.27
+                },
+                {
+                  "hour": "17:25:00",
+                  "level": 2.31
+                },
+                {
+                  "hour": "23:42:00",
+                  "level": 0.1
                 }
-            ]
+              ]
+            },
+            {
+              "weekday_name": "quinta",
+              "day": 2,
+              "hours": [
+                {
+                  "hour": "05:57:00",
+                  "level": 2.14
+                },
+                {
+                  "hour": "11:53:00",
+                  "level": 0.26
+                },
+                {
+                  "hour": "18:06:00",
+                  "level": 2.32
+                }
+              ]
+            },
+            {
+              "weekday_name": "sexta",
+              "day": 3,
+              "hours": [
+                {
+                  "hour": "00:21:00",
+                  "level": 0.12
+                },
+                {
+                  "hour": "06:40:00",
+                  "level": 2.11
+                },
+                {
+                  "hour": "12:34:00",
+                  "level": 0.28
+                },
+                {
+                  "hour": "18:49:00",
+                  "level": 2.28
+                }
+              ]
+            }
+          ]
         }
-    ],
-    "total": 1
+      ]
+    }
+  ],
+  "total": 1
 }</code></pre>
             </div>
           </div>
@@ -521,23 +549,24 @@ curl -X GET "${url_env}/api/v2/tabua-mare/pb01/1/[1,2,3]"</code></pre>
             </p>
 
             <div class="endpoint-url">
-              <strong>GET</strong> /api/v2/nearested-harbor/{state}/{lat_lng}
+              <strong>GET</strong> /api/v2/nearested-harbor/{state}/{lat_lng}[?year={year}]
             </div>
 
             <h4>Parâmetros:</h4>
             <ul>
               <li><strong>state</strong> (string): Sigla do estado (ex: pb, rj, sp).</li>
               <li><strong>lat_lng</strong> (string): Coordenadas no formato <code>[lat,lng]</code>.</li>
+              <li><code>year</code> (inteiro, opcional, na query string). Use um ano a partir de 2024. Se omitido, a API usa o ano atual.</li>
             </ul>
 
             <h4>Exemplo de requisição:</h4>
             <div class="code-block">
-              <pre><code>curl -X GET "${url_env}/api/v2/nearested-harbor/pb/[-7.11509,-34.864]"</code></pre>
+              <pre><code>curl -g -X GET "${url_env}/api/v2/nearested-harbor/pb/[-7.11509,-34.864]?year=2025"</code></pre>
             </div>
 
             <h4>Exemplo com Fetch:</h4>
             <div class="code-block">
-              <pre><code>fetch('${url_env}/api/v2/nearested-harbor/pb/[-7.11509,-34.864]').then(r => r.json())</code></pre>
+              <pre><code>fetch('${url_env}/api/v2/nearested-harbor/pb/[-7.11509,-34.864]?year=2025').then(r => r.json())</code></pre>
             </div>
           </div>
 
@@ -553,22 +582,23 @@ curl -X GET "${url_env}/api/v2/tabua-mare/pb01/1/[1,2,3]"</code></pre>
             </p>
 
             <div class="endpoint-url">
-              <strong>GET</strong> /api/v2/nearest-harbor-independent-state/{lat_lng}
+              <strong>GET</strong> /api/v2/nearest-harbor-independent-state/{lat_lng}[?year={year}]
             </div>
 
             <h4>Parâmetros:</h4>
             <ul>
               <li><strong>lat_lng</strong> (string): Coordenadas no formato <code>[lat,lng]</code>.</li>
+              <li><code>year</code> (inteiro, opcional, na query string). Use um ano a partir de 2024. Se omitido, a API usa o ano atual.</li>
             </ul>
 
             <h4>Exemplo de requisição:</h4>
             <div class="code-block">
-              <pre><code>curl -X GET "${url_env}/api/v2/nearest-harbor-independent-state/[-7.11509,-34.864]"</code></pre>
+              <pre><code>curl -g -X GET "${url_env}/api/v2/nearest-harbor-independent-state/[-7.11509,-34.864]?year=2025"</code></pre>
             </div>
 
             <h4>Exemplo com Fetch:</h4>
             <div class="code-block">
-              <pre><code>fetch('${url_env}/api/v2/nearest-harbor-independent-state/[-7.11509,-34.864]').then(r => r.json())</code></pre>
+              <pre><code>fetch('${url_env}/api/v2/nearest-harbor-independent-state/[-7.11509,-34.864]?year=2025').then(r => r.json())</code></pre>
             </div>
           </div>
 
@@ -584,7 +614,7 @@ curl -X GET "${url_env}/api/v2/tabua-mare/pb01/1/[1,2,3]"</code></pre>
             </p>
 
             <div class="endpoint-url">
-              <strong>GET</strong> /api/v2/geo-tabua-mare/{lat_lng}/{state}/{month}/{days}
+              <strong>GET</strong> /api/v2/geo-tabua-mare/{lat_lng}/{state}/{month}/{days}[?year={year}]
             </div>
 
             <h4>Parâmetros:</h4>
@@ -593,16 +623,17 @@ curl -X GET "${url_env}/api/v2/tabua-mare/pb01/1/[1,2,3]"</code></pre>
               <li><strong>state</strong> (string): Sigla do estado (ex: pb, rj, sp).</li>
               <li><strong>month</strong> (integer): Mês (1-12).</li>
               <li><strong>days</strong> (string): Dias e/ou intervalos (ex: <code>[1,2,10-30]</code>).</li>
+              <li><code>year</code> (inteiro, opcional, na query string). Use um ano a partir de 2024. Se omitido, a API usa o ano atual.</li>
             </ul>
 
             <h4>Exemplo de requisição:</h4>
             <div class="code-block">
-              <pre><code>curl -X GET "${url_env}/api/v2/geo-tabua-mare/[-7.11509,-34.864]/pb/1/[1,2,3]"</code></pre>
+              <pre><code>curl -g -X GET "${url_env}/api/v2/geo-tabua-mare/[-7.11509,-34.864]/pb/1/[1,2,3]?year=2025"</code></pre>
             </div>
 
             <h4>Exemplo com Fetch:</h4>
             <div class="code-block">
-              <pre><code>fetch('${url_env}/geo-tabua-mare/[-7.11509,-34.864]/pb/1/[1,2,3]').then(r => r.json())</code></pre>
+              <pre><code>fetch('${url_env}/api/v2/geo-tabua-mare/[-7.11509,-34.864]/pb/1/[1,2,3]?year=2025').then(r => r.json())</code></pre>
             </div>
 
             <h4>Detalhes técnicos</h4>
@@ -640,7 +671,7 @@ navigator.geolocation.getCurrentPosition(async (pos) => {
     : '';
 
   // 4. Chamar o endpoint geo-tabua-mare
-  const url = url_env + '/api/v2/geo-tabua-mare/[' + lat + ',' + lng + ']/' + sigla + '/1/[1,2,3]';
+  const url = url_env + '/api/v2/geo-tabua-mare/[' + lat + ',' + lng + ']/' + sigla + '/1/[1,2,3]?year=2025';
   const resp = await fetch(url);
   const data = await resp.json();
   console.log(data);
@@ -721,7 +752,8 @@ navigator.geolocation.getCurrentPosition(async (pos) => {
                 <strong>400 - Bad Request:</strong> Requisição malformada,
                 parâmetros ausentes ou inválidos (ex: estado com mais de 2
                 caracteres, coordenadas fora do formato
-                <code>[lat,lng]</code>, dias fora do intervalo 1-31).
+                <code>[lat,lng]</code>, dias fora do intervalo 1-31 ou
+                <code>year</code> menor que 2024).
               </li>
               <li>
                 <strong>401 - Unauthorized:</strong> Token JWT ausente,

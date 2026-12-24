@@ -15,6 +15,8 @@ As respostas usam `data` e `total`. Erros usam `error.code`, `error.message` e `
 
 ## Integração
 
+Nas seis rotas de consulta de portos e tábuas de maré, passe `?year=2025` para escolher o ano. O parâmetro é opcional, aceita anos a partir de 2024 e usa o ano atual quando omitido. Os resultados dependem dos dados disponíveis para o ano solicitado.
+
 - [Playground](https://tabuamare.api.br/playground): execute endpoints reais no navegador.
 - [Status de uso](https://tabuamare.api.br/api/v2/usage): exige API key e retorna o limite e consumo atuais.
 - [Sitemap](https://tabuamare.api.br/sitemap.xml): mapa das páginas públicas.

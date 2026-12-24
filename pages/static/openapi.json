@@ -62,6 +62,9 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/State"
+          },
+          {
+            "$ref": "#/components/parameters/Year"
           }
         ],
         "responses": {
@@ -88,6 +91,9 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/HarborIds"
+          },
+          {
+            "$ref": "#/components/parameters/Year"
           }
         ],
         "responses": {
@@ -120,6 +126,9 @@
           },
           {
             "$ref": "#/components/parameters/Days"
+          },
+          {
+            "$ref": "#/components/parameters/Year"
           }
         ],
         "responses": {
@@ -155,6 +164,9 @@
           },
           {
             "$ref": "#/components/parameters/Days"
+          },
+          {
+            "$ref": "#/components/parameters/Year"
           }
         ],
         "responses": {
@@ -187,11 +199,17 @@
           },
           {
             "$ref": "#/components/parameters/Coordinates"
+          },
+          {
+            "$ref": "#/components/parameters/Year"
           }
         ],
         "responses": {
           "200": {
             "$ref": "#/components/responses/JsonSuccess"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -213,11 +231,17 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/Coordinates"
+          },
+          {
+            "$ref": "#/components/parameters/Year"
           }
         ],
         "responses": {
           "200": {
             "$ref": "#/components/responses/JsonSuccess"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -313,6 +337,17 @@
           "type": "string"
         },
         "example": "[-7.11509,-34.864]"
+      },
+      "Year": {
+        "name": "year",
+        "in": "query",
+        "required": false,
+        "description": "Ano dos dados consultados. Se omitido, a API usa o ano atual. A consulta depende da disponibilidade de dados para o ano escolhido.",
+        "schema": {
+          "type": "integer",
+          "minimum": 2024
+        },
+        "example": 2025
       },
       "Month": {
         "name": "month",
