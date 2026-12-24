@@ -8,14 +8,12 @@ import db.sqlite as db_provider
 import repository.habor_mare.dto
 
 // list_harbor_name_by_states Lista os nomes dos portos por estado
-pub fn list_harbor_name_by_states(mut pool_conn pool.ConnectionPool, state string) !types.ResultValues[dto.DTOHaborMareListHaborNameByState] {
+pub fn list_harbor_name_by_states(mut pool_conn pool.ConnectionPool, state string, year int) !types.ResultValues[dto.DTOHaborMareListHaborNameByState] {
 	conn := pool_conn.get()!
 	mut db := conn as db_provider.DB
 	defer {
 		pool_conn.put(conn) or { println(err.msg()) }
 	}
-
-	year := time.now().year
 
 	harbor_rows := sql db {
 		select id_harbor_state, harbor_name, data_collection_institution from entities.DataMare where year == year && state == state

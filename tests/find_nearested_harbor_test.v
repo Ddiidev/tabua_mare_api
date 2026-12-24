@@ -8,6 +8,8 @@ struct LatLng {
 
 type State = string
 
+const harbor_fixture_year = 2025
+
 const state_latlng_map = {
 	'pb': [
 		LatLng{
@@ -262,7 +264,7 @@ pub fn test_find_nearest_harbor_within_same_state() ! {
 			lat := latlng.lat
 			lng := latlng.lng
 			nearest_harbor := repo_habor_mare.find_nearest_harbor_within_same_state(mut pool_conn,
-				lat, lng, state) or {
+				lat, lng, state, harbor_fixture_year) or {
 				assert false, 'state: ${state} | error: ${err}'
 				break
 			}
@@ -279,7 +281,7 @@ pub fn test_find_nearest_harbor_id_within_same_state() ! {
 	for state, latlngs in state_latlng_map {
 		for i, latlng in latlngs {
 			harbor_id := repo_habor_mare.find_nearest_harbor_id_within_same_state(mut pool_conn,
-				latlng.lat, latlng.lng, state) or {
+				latlng.lat, latlng.lng, state, harbor_fixture_year) or {
 				assert false, 'state: ${state} | error: ${err}'
 				break
 			}

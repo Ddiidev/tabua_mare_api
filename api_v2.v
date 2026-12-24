@@ -1,6 +1,7 @@
 module main
 
 import veb
+import time
 import pool
 import shareds.types
 import shareds.web_ctx
@@ -71,11 +72,29 @@ pub fn (mut api APIControllerV2) list_states(mut ctx web_ctx.WsCtx) veb.Result {
 	})
 }
 
+// get_year_from_query Retorna o ano da query string ou o ano atual se não informado.
+fn get_year_from_query(query map[string]string) !int {
+	year := (query['year'] or {
+		time.now().year.str()
+	}).int()
+
+	if year < 2024 {
+		return error('error: Ano inválido.')
+	}
+
+	return year
+}
+
 // list_harbor_name_by_states Lista todos os nomes de portos de um estado específico
 //'
 @['/harbor_names/:state']
 pub fn (mut api APIControllerV2) list_harbor_name_by_states(mut ctx web_ctx.WsCtx, state string) veb.Result {
-	res := repo_habor_mare.list_harbor_name_by_states(mut api.pool_conn, state) or {
+	year := get_year_from_query(ctx.query) or {
+		ctx.res.set_status(.bad_request)
+		return ctx.json(types.failure[string](400, 'error: ${err}'))
+	}
+
+	res := repo_habor_mare.list_harbor_name_by_states(mut api.pool_conn, state, year) or {
 		ctx.res.set_status(.bad_request)
 		return ctx.json(types.failure[string](400, 'error: ${err}'))
 	}
@@ -87,11 +106,16 @@ pub fn (mut api APIControllerV2) list_harbor_name_by_states(mut ctx web_ctx.WsCt
 //'
 @['/harbors/:ids']
 pub fn (mut api APIControllerV2) get_harbors_by_ids(mut ctx web_ctx.WsCtx, harbor_ids string) veb.Result {
+	year := get_year_from_query(ctx.query) or {
+		ctx.res.set_status(.bad_request)
+		return ctx.json(types.failure[string](400, 'error: ${err}'))
+	}
+
 	ids := types.StringRange(harbor_ids).list_string() or {
 		ctx.res.set_status(.bad_request)
 		return ctx.json(types.failure[string](400, 'error: ${err}'))
 	}
-	res := repo_habor_mare.get_harbor_by_ids(mut api.pool_conn, ids) or {
+	res := repo_habor_mare.get_harbor_by_ids(mut api.pool_conn, ids, year) or {
 		ctx.res.set_status(.bad_request)
 		return ctx.json(types.failure[string](400, 'error: ${err}'))
 	}
@@ -102,8 +126,13 @@ pub fn (mut api APIControllerV2) get_harbors_by_ids(mut ctx web_ctx.WsCtx, harbo
 // get_tabua_mare Retorna o tábua (tabela) da mare de um porto específico para um mês e dias específicos.
 @['/tabua-mare/:harbor/:month/:days']
 pub fn (mut api APIControllerV2) get_tabua_mare(mut ctx web_ctx.WsCtx, harbor_id string, month int, days string) veb.Result {
+	year := get_year_from_query(ctx.query) or {
+		ctx.res.set_status(.bad_request)
+		return ctx.json(types.failure[string](400, 'error: ${err}'))
+	}
+
 	result := repo_tabua_mare.get_tabua_mare_by_month_days(mut api.pool_conn, harbor_id, month,
-		types.IntRangeArr(days).ints()) or {
+		types.IntRangeArr(days).ints(), year) or {
 		ctx.res.set_status(.bad_request)
 		return ctx.json(types.failure[string](400, 'error: ${err}'))
 	}
@@ -117,10 +146,14 @@ pub fn (mut api APIControllerV2) get_nearested_tabua_mare(mut ctx web_ctx.WsCtx,
 	geo_latlng := types.FloatArr(lat_lng).list_float()
 	lat := geo_latlng[0] or { 0.0 }
 	lng := geo_latlng[1] or { 0.0 }
+	year := get_year_from_query(ctx.query) or {
+		ctx.res.set_status(.bad_request)
+		return ctx.json(types.failure[string](400, 'error: ${err}'))
+	}
 
 	// TODO: Depois mover isso para dentro do método de get_tabua_mare_by_month_days
 	nearest_harbor := repo_habor_mare.find_nearest_harbor_within_same_state_only_id(mut api.pool_conn,
-		lat, lng, state) or {
+		lat, lng, state, year) or {
 		ctx.res.set_status(.not_found)
 		return ctx.json(types.failure[string](404,
 			'Nenhum porto encontrado perto das coordenadas fornecidas.'))
@@ -128,7 +161,7 @@ pub fn (mut api APIControllerV2) get_nearested_tabua_mare(mut ctx web_ctx.WsCtx,
 
 	// TODO: CORRIGIR
 	result := repo_tabua_mare.get_tabua_mare_by_month_days(mut api.pool_conn, nearest_harbor,
-		month, types.IntRangeArr(days).ints()) or {
+		month, types.IntRangeArr(days).ints(), year) or {
 		ctx.res.set_status(.bad_request)
 		return ctx.json(types.failure[string](400, 'error: ${err}'))
 	}
@@ -143,9 +176,13 @@ pub fn (mut api APIControllerV2) get_nearest_harbor_by_state(mut ctx web_ctx.WsC
 	geo_latlng := types.FloatArr(lat_lng).list_float()
 	lat := geo_latlng[0] or { 0.0 }
 	lng := geo_latlng[1] or { 0.0 }
+	year := get_year_from_query(ctx.query) or {
+		ctx.res.set_status(.bad_request)
+		return ctx.json(types.failure[string](400, 'error: ${err}'))
+	}
 
 	nearest_harbor := repo_habor_mare.find_nearest_harbor_within_same_state(mut api.pool_conn, lat,
-		lng, state) or {
+		lng, state, year) or {
 		ctx.res.set_status(.not_found)
 		return ctx.json(types.failure[string](404,
 			'Nenhum porto encontrado perto das coordenadas fornecidas.'))
@@ -160,8 +197,12 @@ pub fn (mut api APIControllerV2) get_nearest_harbor(mut ctx web_ctx.WsCtx, lat_l
 	geo_latlng := types.FloatArr(lat_lng).list_float()
 	lat := geo_latlng[0] or { 0.0 }
 	lng := geo_latlng[1] or { 0.0 }
+	year := get_year_from_query(ctx.query) or {
+		ctx.res.set_status(.bad_request)
+		return ctx.json(types.failure[string](400, 'error: ${err}'))
+	}
 
-	nearest_harbor := repo_habor_mare.find_nearest_harbor(mut api.pool_conn, lat, lng) or {
+	nearest_harbor := repo_habor_mare.find_nearest_harbor(mut api.pool_conn, lat, lng, year) or {
 		ctx.res.set_status(.not_found)
 		return ctx.json(types.failure[string](404,
 			'Nenhum porto encontrado perto das coordenadas fornecidas.'))
