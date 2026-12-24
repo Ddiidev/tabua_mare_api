@@ -1,14 +1,13 @@
 module habor_mare
 
 import pool
-import time
 import entities
 import shareds.types
 import db.sqlite as db_provider
 import repository.habor_mare.dto
 
 // get_harbor_by_ids Pega o porto por ids
-pub fn get_harbor_by_ids(mut pool_conn pool.ConnectionPool, harbor_ids []string) !types.ResultValues[dto.DTOHaborMareGetHarbor] {
+pub fn get_harbor_by_ids(mut pool_conn pool.ConnectionPool, harbor_ids []string, year int) !types.ResultValues[dto.DTOHaborMareGetHarbor] {
 	mut ids_ordered := harbor_ids.clone()
 	ids_ordered.sort()
 
@@ -18,7 +17,6 @@ pub fn get_harbor_by_ids(mut pool_conn pool.ConnectionPool, harbor_ids []string)
 		pool_conn.put(conn) or { println(err.msg()) }
 	}
 
-	year := time.now().year
 	harbors := sql db {
 		select id, id_harbor_state, card, state, timezone, mean_level, harbor_name, data_collection_institution from entities.DataMareWithoutFK where year == year && id_harbor_state in ids_ordered
 	}!
@@ -58,7 +56,7 @@ pub fn get_harbor_by_ids(mut pool_conn pool.ConnectionPool, harbor_ids []string)
 }
 
 // get_harbor_by_ids Pega o porto por ids
-pub fn get_harbor_by_ids_only_id(mut pool_conn pool.ConnectionPool, harbor_ids []string) !string {
+pub fn get_harbor_by_ids_only_id(mut pool_conn pool.ConnectionPool, harbor_ids []string, year int) !string {
 	mut ids_ordered := harbor_ids.clone()
 	ids_ordered.sort()
 
@@ -68,7 +66,6 @@ pub fn get_harbor_by_ids_only_id(mut pool_conn pool.ConnectionPool, harbor_ids [
 		pool_conn.put(conn) or { println(err.msg()) }
 	}
 
-	year := time.now().year
 	harbors := sql db {
 		select id_harbor_state from entities.DataMareWithoutFK where year == year && id_harbor_state in ids_ordered
 	}!

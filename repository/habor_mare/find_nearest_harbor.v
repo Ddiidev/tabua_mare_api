@@ -2,7 +2,6 @@ module habor_mare
 
 import math
 import pool
-import time
 import shareds.geohash
 import db.sqlite as db_provider
 import repository.habor_mare.dto
@@ -86,11 +85,10 @@ fn candidate_query(db db_provider.DB, lat f64, lng f64, year int, state string, 
 	return nearest_from_rows(rows, lat, lng)
 }
 
-fn find_nearest_harbor_match(mut pool_conn pool.ConnectionPool, lat f64, lng f64, state string) !string {
+fn find_nearest_harbor_match(mut pool_conn pool.ConnectionPool, lat f64, lng f64, state string, year int) !string {
 	conn := pool_conn.get()!
 	db := conn as db_provider.DB
 	defer { pool_conn.put(conn) or { println(err.msg()) } }
-	year := time.now().year
 
 	for precision in geohash_precisions {
 		nearest_match := candidate_query(db, lat, lng, year, state, precision) or { continue }
@@ -103,37 +101,37 @@ fn find_nearest_harbor_match(mut pool_conn pool.ConnectionPool, lat f64, lng f64
 	return nearest_from_rows(rows, lat, lng)
 }
 
-pub fn find_nearest_harbor(mut pool_conn pool.ConnectionPool, lat f64, lng f64) !dto.DTOHaborMareGetHarbor {
-	harbor_state_id := find_nearest_harbor_match(mut pool_conn, lat, lng, '')!
-	result := get_harbor_by_ids(mut pool_conn, [harbor_state_id])!
+pub fn find_nearest_harbor(mut pool_conn pool.ConnectionPool, lat f64, lng f64, year int) !dto.DTOHaborMareGetHarbor {
+	harbor_state_id := find_nearest_harbor_match(mut pool_conn, lat, lng, '', year)!
+	result := get_harbor_by_ids(mut pool_conn, [harbor_state_id], year)!
 	if result.total == 0 { return error('Could not find a nearest harbor with valid coordinates.') }
 	return result.data[0]
 }
 
-pub fn find_nearest_harbor_within_same_state(mut pool_conn pool.ConnectionPool, lat f64, lng f64, state string) !dto.DTOHaborMareGetHarbor {
+pub fn find_nearest_harbor_within_same_state(mut pool_conn pool.ConnectionPool, lat f64, lng f64, state string, year int) !dto.DTOHaborMareGetHarbor {
 	harbor_state_id := find_nearest_harbor_match(mut pool_conn, lat, lng,
-		normalize_state_code(state)!)!
-	result := get_harbor_by_ids(mut pool_conn, [harbor_state_id])!
+		normalize_state_code(state)!, year)!
+	result := get_harbor_by_ids(mut pool_conn, [harbor_state_id], year)!
 	if result.total == 0 {
 		return error('Nenhum porto encontrado no estado correspondente às coordenadas.')
 	}
 	return result.data[0]
 }
 
-pub fn find_nearest_harbor_within_same_state_only_id(mut pool_conn pool.ConnectionPool, lat f64, lng f64, state string) !string {
+pub fn find_nearest_harbor_within_same_state_only_id(mut pool_conn pool.ConnectionPool, lat f64, lng f64, state string, year int) !string {
 	harbor_state_id := find_nearest_harbor_match(mut pool_conn, lat, lng,
-		normalize_state_code(state)!)!
-	result := get_harbor_by_ids_only_id(mut pool_conn, [harbor_state_id])!
+		normalize_state_code(state)!, year)!
+	result := get_harbor_by_ids_only_id(mut pool_conn, [harbor_state_id], year)!
 	if result.len == 0 {
 		return error('Nenhum porto encontrado no estado correspondente às coordenadas.')
 	}
 	return result
 }
 
-pub fn find_nearest_harbor_id(mut pool_conn pool.ConnectionPool, lat f64, lng f64) !string {
-	return find_nearest_harbor(mut pool_conn, lat, lng)!.id
+pub fn find_nearest_harbor_id(mut pool_conn pool.ConnectionPool, lat f64, lng f64, year int) !string {
+	return find_nearest_harbor(mut pool_conn, lat, lng, year)!.id
 }
 
-pub fn find_nearest_harbor_id_within_same_state(mut pool_conn pool.ConnectionPool, lat f64, lng f64, state string) !string {
-	return find_nearest_harbor_within_same_state(mut pool_conn, lat, lng, state)!.id
+pub fn find_nearest_harbor_id_within_same_state(mut pool_conn pool.ConnectionPool, lat f64, lng f64, state string, year int) !string {
+	return find_nearest_harbor_within_same_state(mut pool_conn, lat, lng, state, year)!.id
 }
