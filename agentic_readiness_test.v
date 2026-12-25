@@ -14,7 +14,7 @@ fn agentic_context(path string, accept string) web_ctx.WsCtx {
 	return web_ctx.WsCtx{
 		Context: veb.Context{
 			req: http.Request{
-				url: path
+				url:    path
 				header: header
 			}
 		}
@@ -63,7 +63,8 @@ fn test_api_errors_include_resolution() {
 	assert error_response.error?.resolution.contains('Retry-After')
 }
 
-fn test_agent_machine_readable_resources_are_well_formed() ! {	openapi_source := os.read_file('pages/static/openapi.json')!
+fn test_agent_machine_readable_resources_are_well_formed() ! {
+	openapi_source := os.read_file('pages/static/openapi.json')!
 	assert openapi_source.contains('"openapi": "3.1.1"')
 	assert openapi_source.contains('"title": "Tábua de Maré API"')
 	assert openapi_source.contains('"/api/v2/states"')

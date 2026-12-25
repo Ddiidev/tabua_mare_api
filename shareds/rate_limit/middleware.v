@@ -5,7 +5,7 @@ import db.pg
 import shareds.types
 import shareds.web_ctx
 import shareds.conf_env
-import domain.auth_user
+// import domain.auth_user
 import shareds.infradb_pg
 import repository.rate_limit as rl
 import repository.auth as repo_auth
@@ -208,14 +208,14 @@ pub fn extract_api_key(mut ctx web_ctx.WsCtx) string {
 }
 
 // logged_user_id extrai o user_id do cookie JWT, se o usuario estiver autenticado.
-fn logged_user_id(mut ctx web_ctx.WsCtx, env conf_env.EnvConfig) int {
-	if env.session_secret == '' {
-		return 0
-	}
-	token := ctx.get_cookie(env.session_cookie_name) or { return 0 }
-	if !auth_user.verify(env.session_secret, token) {
-		return 0
-	}
-	claims := auth_user.decode(token) or { return 0 }
-	return claims.sub
-}
+// fn logged_user_id(mut ctx web_ctx.WsCtx, env conf_env.EnvConfig) int {
+// 	if env.session_secret == '' {
+// 		return 0
+// 	}
+// 	token := ctx.get_cookie(env.session_cookie_name) or { return 0 }
+// 	if !auth_user.verify(env.session_secret, token) {
+// 		return 0
+// 	}
+// 	claims := auth_user.decode(token) or { return 0 }
+// 	return claims.sub
+// }

@@ -151,7 +151,8 @@ fn is_placeholder_value(value string) bool {
 	trimmed := value.trim_space()
 	lower := trimmed.to_lower()
 	if lower == ''
-		|| lower in ['change-me', 'changeme', 'replace-me', 'replaceme', 'placeholder', 'todo', 'your-secret-here'] {
+		|| lower in ['change-me', 'changeme', 'replace-me', 'replaceme', 'placeholder', 'todo',
+			'your-secret-here'] {
 		return true
 	}
 	if lower.contains('precisa preencher') || lower.contains('placeholder')
@@ -195,8 +196,10 @@ pub fn validate_startup(env EnvConfig) ! {
 	if !has_prefixed_payload(env.stripe_webhook_secret, 'whsec_', 16) {
 		return error('STRIPE_WEBHOOK_SECRET deve usar whsec_ em producao')
 	}
-	prices := [env.stripe_price_plan15, env.stripe_price_plan70, env.stripe_price_plan30, env.stripe_price_plan150]
-	price_names := ['STRIPE_PRICE_PLAN15', 'STRIPE_PRICE_PLAN70', 'STRIPE_PRICE_PLAN30', 'STRIPE_PRICE_PLAN150']
+	prices := [env.stripe_price_plan15, env.stripe_price_plan70, env.stripe_price_plan30,
+		env.stripe_price_plan150]
+	price_names := ['STRIPE_PRICE_PLAN15', 'STRIPE_PRICE_PLAN70', 'STRIPE_PRICE_PLAN30',
+		'STRIPE_PRICE_PLAN150']
 	for index, price in prices {
 		if !has_prefixed_payload(price, 'price_', 8) {
 			return error('${price_names[index]} deve conter um price ID valido')
@@ -216,13 +219,13 @@ pub fn validate_startup(env EnvConfig) ! {
 //   key - A chave da variável de ambiente a ser buscada
 //   env_map - Um mapa contendo as variáveis de ambiente do arquivo .env
 // Retorna: O valor da variável de ambiente ou gera um erro se não encontrada
-fn get_env(key string, env_map map[string]string) string {
-	sys_env := os.getenv(key)
-	if sys_env != '' {
-		return sys_env
-	}
-	return env_map[key] or { panic('Missing required environment variable: ${key}') }
-}
+// fn get_env(key string, env_map map[string]string) string {
+// 	sys_env := os.getenv(key)
+// 	if sys_env != '' {
+// 		return sys_env
+// 	}
+// 	return env_map[key] or { panic('Missing required environment variable: ${key}') }
+// }
 
 fn get_env_or(key string, env_map map[string]string, default_value string) string {
 	sys_env := os.getenv(key)
