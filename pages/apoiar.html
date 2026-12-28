@@ -41,10 +41,10 @@
           <p class="pix-panel__label">Contribuição direta</p>
           <h2>PIX</h2>
           <p>Qualquer valor ajuda a manter serviço, documentação e dados acessíveis.</p>
-          <img src="/pages/assets/qrCodePix.svg" alt="QR Code PIX para contato@devtu.qzz.io" class="pix-panel__qr" />
+          <img src="/pages/assets/qrCodePix.svg" alt="QR Code PIX para pix@tabuamare.api.br" class="pix-panel__qr" />
           <div class="pix-panel__key">
             <span>Chave e-mail</span>
-            <code>contato@devtu.qzz.io</code>
+            <code>pix@tabuamare.api.br</code>
           </div>
           <button type="button" class="button-sun" @click="copyPix">{{ pixCopied ? 'Chave copiada' : 'Copiar chave PIX' }}</button>
           <p class="pix-panel__feedback" aria-live="polite">{{ pixCopied ? 'Pronto para colar no seu banco.' : '' }}</p>
@@ -89,7 +89,7 @@
       createApp({
         pixCopied: false,
         copyPix() {
-          navigator.clipboard.writeText('contato@devtu.qzz.io').then(() => {
+          navigator.clipboard.writeText('pix@tabuamare.api.br').then(() => {
             this.pixCopied = true;
             window.setTimeout(() => { this.pixCopied = false; }, 1800);
           });
