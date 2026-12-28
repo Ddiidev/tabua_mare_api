@@ -16,7 +16,7 @@ pub:
 
 pub fn success[T](data []T) ResultAPI[T] {
 	return ResultAPI[T]{
-		data: data
+		data:  data
 		total: data.len
 	}
 }
@@ -27,11 +27,11 @@ pub fn failure[T](code int, message string) ResultAPI[T] {
 
 pub fn failure_with_resolution[T](code int, message string, resolution string) ResultAPI[T] {
 	return ResultAPI[T]{
-		data: []T{}
+		data:  []T{}
 		total: 0
 		error: ErrorAPI{
-			code: code
-			message: message
+			code:       code
+			message:    message
 			resolution: resolution
 		}
 	}

@@ -10,8 +10,8 @@ import shareds.infradb
 import shareds.web_ctx
 import shareds.conf_env
 import domain.auth_user
-import shareds.infradb_pg
 import ddiidev.veemarker
+import shareds.infradb_pg
 import shareds.components_view
 
 const shutdown_requested = stdatomic.new_atomic[bool](false)
@@ -98,11 +98,11 @@ fn main() {
 	}
 
 	mut app := &App{
-		env: env
+		env:          env
 		health_state: health.new_state()
-		health_pool: infradb.new()!
-		pg_holder: pg_holder
-		server_ready: chan &veb.Server{ cap: 1 }
+		health_pool:  infradb.new()!
+		pg_holder:    pg_holder
+		server_ready: chan &veb.Server{cap: 1}
 	}
 	$if dev_static_gzip ? {
 		app.enable_static_gzip = true
@@ -111,13 +111,13 @@ fn main() {
 
 	mut api_controller_v2 := &APIControllerV2{
 		pool_conn: infradb.new()!
-		env: env
+		env:       env
 		pg_holder: pg_holder
 	}
 
 	mut auth_controller := &AuthController{
-		env: env
-		pg_holder: pg_holder
+		env:          env
+		pg_holder:    pg_holder
 		avatar_cache: auth_user.new_avatar_cache(env.avatar_cache_ttl_minutes)
 	}
 
@@ -185,7 +185,7 @@ pub fn (app &App) index(mut ctx web_ctx.WsCtx) veb.Result {
 	data['footer'] = app.footer()
 
 	mut engine := veemarker.new_engine(veemarker.EngineConfig{
-		template_dir: './pages'
+		template_dir:  './pages'
 		cache_enabled: true
 	})
 
@@ -199,7 +199,7 @@ pub fn (app &App) docs(mut ctx web_ctx.WsCtx) veb.Result {
 	data['page_description'] = 'Documentação da API de marés brasileira com endpoints, parâmetros, autenticação e exemplos de respostas em JSON.'
 
 	mut engine := veemarker.new_engine(veemarker.EngineConfig{
-		template_dir: './pages'
+		template_dir:  './pages'
 		cache_enabled: true
 	})
 	url_env := app.base_url()
@@ -225,7 +225,7 @@ pub fn (app &App) playground(mut ctx web_ctx.WsCtx) veb.Result {
 	data['footer'] = app.footer()
 
 	mut engine := veemarker.new_engine(veemarker.EngineConfig{
-		template_dir: './pages'
+		template_dir:  './pages'
 		cache_enabled: true
 	})
 	return ctx.html(engine.render('playground.html', data) or { '' })
@@ -243,7 +243,7 @@ pub fn (app &App) apoiar(mut ctx web_ctx.WsCtx) veb.Result {
 	data['footer'] = app.footer()
 
 	mut engine := veemarker.new_engine(veemarker.EngineConfig{
-		template_dir: './pages'
+		template_dir:  './pages'
 		cache_enabled: true
 	})
 	return ctx.html(engine.render('apoiar.html', data) or { '' })
@@ -261,7 +261,7 @@ pub fn (app &App) privacidade(mut ctx web_ctx.WsCtx) veb.Result {
 	data['footer'] = app.footer()
 
 	mut engine := veemarker.new_engine(veemarker.EngineConfig{
-		template_dir: './pages'
+		template_dir:  './pages'
 		cache_enabled: true
 	})
 	return ctx.html(engine.render('privacidade.html', data) or { '' })
@@ -279,7 +279,7 @@ pub fn (app &App) termos(mut ctx web_ctx.WsCtx) veb.Result {
 	data['footer'] = app.footer()
 
 	mut engine := veemarker.new_engine(veemarker.EngineConfig{
-		template_dir: './pages'
+		template_dir:  './pages'
 		cache_enabled: true
 	})
 	return ctx.html(engine.render('termos.html', data) or { '' })
@@ -297,7 +297,7 @@ pub fn (app &App) rate_limit_test(mut ctx web_ctx.WsCtx) veb.Result {
 	data['footer'] = app.footer()
 
 	mut engine := veemarker.new_engine(veemarker.EngineConfig{
-		template_dir: './pages'
+		template_dir:  './pages'
 		cache_enabled: true
 	})
 	return ctx.html(engine.render('rate_limit_test.html', data) or { '' })
@@ -320,7 +320,7 @@ pub fn (app &App) dashboard(mut ctx web_ctx.WsCtx) veb.Result {
 	data['footer'] = app.footer()
 
 	mut engine := veemarker.new_engine(veemarker.EngineConfig{
-		template_dir: './pages'
+		template_dir:  './pages'
 		cache_enabled: true
 	})
 	return ctx.html(engine.render('dashboard.html', data) or { '' })

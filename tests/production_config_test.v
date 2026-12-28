@@ -14,18 +14,18 @@ fn production_webhook_secret() string {
 fn production_env() conf_env.EnvConfig {
 	fake_secret := 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
 	return conf_env.EnvConfig{
-		url_env:                 'https://tabuamare.api.br'
-		postgresql_conn_str:     'postgresql://user:password@postgres.example.com:5432/tabuamare'
-		google_client_id:        '123456789012345678901234567890.apps.googleusercontent.com'
-		google_client_secret:    'client-secret-' + fake_secret
-		google_redirect_uri:     'https://tabuamare.api.br/auth/google/callback'
-		session_secret:          'test-only-session-' + fake_secret
-		stripe_secret_key:       'sk_' + 'live_' + fake_secret
-		stripe_webhook_secret:   production_webhook_secret()
-		stripe_price_plan15:  'price_live_plan15'
-		stripe_price_plan70:  'price_live_plan70'
-		stripe_price_plan30:  'price_live_plan30'
-		stripe_price_plan150: 'price_live_plan150'
+		url_env:               'https://tabuamare.api.br'
+		postgresql_conn_str:   'postgresql://user:password@postgres.example.com:5432/tabuamare'
+		google_client_id:      '123456789012345678901234567890.apps.googleusercontent.com'
+		google_client_secret:  'client-secret-' + fake_secret
+		google_redirect_uri:   'https://tabuamare.api.br/auth/google/callback'
+		session_secret:        'test-only-session-' + fake_secret
+		stripe_secret_key:     'sk_' + 'live_' + fake_secret
+		stripe_webhook_secret: production_webhook_secret()
+		stripe_price_plan15:   'price_live_plan15'
+		stripe_price_plan70:   'price_live_plan70'
+		stripe_price_plan30:   'price_live_plan30'
+		stripe_price_plan150:  'price_live_plan150'
 	}
 }
 
