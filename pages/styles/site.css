@@ -2034,7 +2034,7 @@ nav a {
 }
 
 .pix-panel__qr {
-  width: min(100%, 230px);
+  width: min(100%, 270px);
   margin: 1rem auto;
   padding: 0.6rem;
   border-radius: 0.55rem;
