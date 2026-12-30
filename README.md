@@ -20,6 +20,10 @@ Uma API pública para consultar dados precisos de marés em todo o litoral brasi
 - Banco SQLite atualizado do ano corrente, com dados reais utilizados em produção, disponível para utilização em seus próprios projetos.
 - Consulta por geolocalização: obtenha a tábua de maré informando latitude, longitude e estado, sem precisar conhecer o porto.
 
+## Origem dos dados
+
+O [TabuaMareDataProcessing](https://github.com/Ddiidev/TabuaMareDataProcessing) processa as tábuas publicadas em PDF pela Marinha do Brasil e gera o banco SQLite com os dados de maré da API.
+
 ## Base de API
 
 - Prefixo V2 (Atual): `/api/v2`
