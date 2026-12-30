@@ -3469,7 +3469,20 @@ h4,
 }
 
 .home-hero__actions {
+  align-items: stretch;
   margin-top: 2rem;
+}
+
+.home-hero__actions [role="button"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--weight-ui-strong);
+}
+
+.home-hero__actions [role="button"].outline {
+  border-color: var(--ocean-800);
+  color: var(--ocean-800);
 }
 
 .home-hero__actions [role="button"],
@@ -4218,7 +4231,7 @@ h4,
   background-clip: content-box;
 }
 
-main .home-hero a.carbon-badge {
+main .home-hero a.carbon-badge:not([hidden]) {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;

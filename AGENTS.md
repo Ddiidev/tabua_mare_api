@@ -2,6 +2,11 @@
 
 Guidance for AI coding agents (Claude Code, opencode, etc.) working in this repository.
 
+## Escopo das alterações
+
+- Confirme a raiz do checkout com `git rev-parse --show-toplevel` antes de editar. Quando o pedido mencionar outro repositório por nome ou URL, atualize as referências dentro deste checkout, salvo se o usuário pedir explicitamente uma alteração no outro repositório.
+- Se a busca local não encontrar a referência antiga, trate isso como um resultado deste checkout. Use links externos como referência de leitura. Alterações remotas, inclusive reversões, exigem autorização para o repositório de destino.
+
 ## Project Overview
 
 Brazilian tide table (Tábua de Marés) REST API built with **V language** (`vlang`) using the `veb` web framework. Tide data is stored in SQLite in both local and production deployments; PostgreSQL stores authentication, billing, and rate-limit data in both. Includes Google OAuth login, Stripe subscriptions, API keys, and rate limiting.
