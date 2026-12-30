@@ -4253,10 +4253,6 @@ main .home-hero a.carbon-badge:focus {
   width: 100%;
 }
 
-.user-card__preview--zoom .user-card__preview-tooltip {
-  width: min(720px, calc(100vw - 3rem));
-}
-
 .user-card__preview--zoom .user-card__preview-viewport {
   overflow: auto;
   touch-action: auto;
@@ -4275,7 +4271,7 @@ main .home-hero a.carbon-badge:focus {
 
 @media (max-width: 767px) {
   .user-card__preview--zoom .user-card__preview-tooltip {
-    width: calc(100vw - 5rem);
+    right: -2.5rem;
   }
 
   .users-grid {
