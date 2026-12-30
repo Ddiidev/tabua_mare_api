@@ -111,7 +111,7 @@ push no `main` do repositorio do blog.
 
 O Nginx proprio fica na borda da VPS, escutando 80/443 do host, e termina
 TLS para todos os dominios: `tabuamare.api.br`, `www.tabuamare.api.br` e
-`coolify-admin.tabuamare.api.br`. O `coolify-proxy` interno do Coolify deixa
+`coolify-admin.tabuamare.api.br`, além de `mcp.tabuamare.api.br`. O `coolify-proxy` interno do Coolify deixa
 de publicar 80/443 no host e fica acessivel somente pela rede Docker
 `coolify:80`. O Nginx roteia `coolify-admin` para ele; o proxy continua
 servindo o painel do Coolify (`coolify:8080`).
@@ -163,6 +163,23 @@ Logs do Nginx:
 ```bash
 ssh root@SEU_IP 'docker logs tabuamare-nginx --tail 100 -f'
 ```
+
+### Publicar o subdomínio MCP
+
+1. Na zona do Cloudflare, crie um CNAME de `mcp` para `tabuamare.api.br` com o proxy ativado.
+2. Na VPS, execute a versão atual de `ops/nginx/certbot/issue.sh` para incluir o subdomínio no certificado de origem existente. Confirme que `mcp.tabuamare.api.br` consta nos SANs antes de publicar o vhost.
+3. Configure nas duas apps A/B `TABUAMARE_TRUSTED_PROXIES` com o IP exato do Nginx na rede `coolify`. Consulte esse IP com
+   `docker inspect --format '{{(index .NetworkSettings.Networks "coolify").IPAddress}}' tabuamare-nginx`.
+   Para IPv4, inclua também a forma IPv4 mapeada em IPv6, usada quando o Veb escuta em pilha dupla.
+   Por exemplo, se o IP for `172.18.0.8`, use `172.18.0.8,::ffff:172.18.0.8`.
+   Se o Nginx for recriado e trocar de IP, atualize a variável nas duas apps.
+   O Veb só aceita o IP encaminhado por um proxy dessa lista e o Nginx sobrescreve
+   `X-Forwarded-For` com o IP do cliente identificado na borda.
+4. Faça o deploy A/B da imagem com o MCP, instale a configuração atualizada da borda e valide com `docker exec tabuamare-nginx nginx -t` antes de recarregar.
+5. Valide o transporte com `POST https://mcp.tabuamare.api.br/mcp` usando
+   `Content-Type: application/json`, `Accept: application/json, text/event-stream` e o corpo
+   `{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"smoke","version":"1"}}}`.
+   Depois, execute uma consulta de maré anônima e outra com uma chave Free.
 
 Observabilidade por requisicao (access log no host):
 

@@ -16,7 +16,8 @@ import repository.tabua_mare as repo_tabua_mare
 // APIController Controller da API endpoint base: /api/v2
 pub struct APIControllerV2 {
 	veb.Middleware[web_ctx.WsCtx]
-	env conf_env.EnvConfig
+	env             conf_env.EnvConfig
+	trusted_proxies []string
 mut:
 	pool_conn &pool.ConnectionPool
 	pg_holder &infradb_pg.PgHolder
