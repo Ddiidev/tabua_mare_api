@@ -176,7 +176,7 @@ ssh root@SEU_IP 'docker logs tabuamare-nginx --tail 100 -f'
    O Veb só aceita o IP encaminhado por um proxy dessa lista e o Nginx sobrescreve
    `X-Forwarded-For` com o IP do cliente identificado na borda.
 4. Faça o deploy A/B da imagem com o MCP, instale a configuração atualizada da borda e valide com `docker exec tabuamare-nginx nginx -t` antes de recarregar.
-5. Valide o transporte com `POST https://mcp.tabuamare.api.br/mcp` usando
+5. Valide o transporte com `POST https://mcp.tabuamare.api.br` usando
    `Content-Type: application/json`, `Accept: application/json, text/event-stream` e o corpo
    `{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"smoke","version":"1"}}}`.
    Depois, execute uma consulta de maré anônima e outra com uma chave Free.

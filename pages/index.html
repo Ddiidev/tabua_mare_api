@@ -6,7 +6,7 @@
     ${ og }
     <title>${ page_title }</title>
     <link rel="icon" type="image/png" href="/pages/assets/favicon-192x192.png" />
-    <link rel="stylesheet" href="/pages/assets/css/home.css?v=4" />
+    <link rel="stylesheet" href="/pages/assets/css/home.css?v=5" />
     <style>
       [v-cloak] { visibility: hidden; }
       .billing-switch {
@@ -84,7 +84,7 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Kode+Mono:wght@400;600&amp;family=Spectral:wght@600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media = 'all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Kode+Mono:wght@400;600&amp;family=Spectral:wght@600;700&amp;display=swap" rel="stylesheet" /></noscript>
     <script id="home-petite-vue" defer data-cfasync="false" src="/pages/assets/vendor/petite-vue-0.4.1.iife.js"></script>
-    <script defer data-cfasync="false" src="/pages/assets/js/home.js?v=2"></script>
+    <script defer data-cfasync="false" src="/pages/assets/js/home.js?v=3"></script>
   </head>
   <body v-scope>
     ${ navbar }
@@ -99,6 +99,21 @@
           </p>
           <div class="home-hero__actions">
             <a href="#console" role="button" class="button-sun">Testar a API</a>
+            <div class="home-mcp">
+              <button type="button" class="home-mcp__toggle" aria-expanded="false" aria-controls="home-mcp-panel" hidden>Conectar MCP</button>
+              <div id="home-mcp-panel" class="home-mcp__panel" hidden>
+                <h2>Use marés no seu agente de IA</h2>
+                <p>Teste sem chave de API. Com uma conta gratuita, você pode gerar uma chave e ter sua própria cota.</p>
+                <label for="home-mcp-url">URL do servidor MCP</label>
+                <input id="home-mcp-url" type="text" value="https://mcp.tabuamare.api.br" readonly />
+                <div class="home-mcp__actions">
+                  <button type="button" class="home-mcp__copy">Copiar URL</button>
+                  <a href="/docs#mcp">Guia completo do MCP</a>
+                </div>
+                <p class="home-mcp__status" role="status" hidden></p>
+                <a class="home-mcp__signup" href="/dashboard">Gerar chave gratuita</a>
+              </div>
+            </div>
             <a href="/docs" role="button" class="outline">Ver documentação</a>
           </div>
           <a hidden class="carbon-badge" href="https://www.websitecarbon.com/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🌱</span> Consultar pegada de carbono</a>

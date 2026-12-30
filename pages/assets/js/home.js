@@ -4,6 +4,55 @@ function retryAssetUrl(source) {
   return url.href;
 }
 
+const mcpMenu = document.querySelector(".home-mcp");
+if (mcpMenu) {
+  const toggle = mcpMenu.querySelector(".home-mcp__toggle");
+  const panel = mcpMenu.querySelector("#home-mcp-panel");
+  const url = mcpMenu.querySelector("#home-mcp-url");
+  const copy = mcpMenu.querySelector(".home-mcp__copy");
+  const status = mcpMenu.querySelector(".home-mcp__status");
+
+  function setMenuOpen(open) {
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open) {
+      const trigger = toggle.getBoundingClientRect();
+      const navBottom = document.querySelector(".site-nav-shell")?.getBoundingClientRect().bottom ?? 0;
+      const spaceBelow = window.innerHeight - trigger.bottom;
+      const spaceAbove = trigger.top - navBottom;
+      panel.classList.toggle("home-mcp__panel--above",
+        spaceBelow < panel.offsetHeight + 12 && spaceAbove > spaceBelow);
+    } else {
+      status.hidden = true;
+      status.textContent = "";
+    }
+  }
+
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => setMenuOpen(panel.hidden));
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(url.value);
+      status.hidden = false;
+      status.textContent = "URL copiada.";
+    } catch {
+      url.focus();
+      url.select();
+      status.hidden = false;
+      status.textContent = "URL selecionada. Copie pelo menu do navegador ou com Ctrl+C / ⌘C.";
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !panel.hidden && mcpMenu.contains(document.activeElement)) {
+      setMenuOpen(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (!panel.hidden && !mcpMenu.contains(event.target)) setMenuOpen(false);
+  });
+}
+
 for (const button of document.querySelectorAll(".user-card__preview")) {
   const image = button.querySelector("[data-preview-src]");
   const status = button.querySelector(".user-card__preview-status");

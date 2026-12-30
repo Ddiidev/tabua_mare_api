@@ -9,7 +9,7 @@
   ${ og }
 
   <link rel="icon" type="image/png" href="/pages/assets/favicon-192x192.png" />
-  <link rel="stylesheet" href="/pages/assets/css/docs.css" />
+  <link rel="stylesheet" href="/pages/assets/css/docs.css?v=2" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism-themes/1.9.0/prism-ghcolors.min.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
@@ -40,9 +40,8 @@
     <!-- Docs Header -->
     <section class="docs-hero" aria-labelledby="docs-title">
       <div>
-        <p class="eyebrow">Referência V2</p>
         <h1 id="docs-title">Documentação da Tábua de Maré API</h1>
-        <p>Integre dados de maré brasileiros com exemplos diretos e respostas previsíveis.</p>
+        <p>Integre dados de maré brasileiros por MCP ou API REST.</p>
         <div class="docs-actions">
           <button class="btn btn-primary" @click="openQuickStart">
             Quick start
@@ -53,7 +52,79 @@
       </div>
     </section>
 
-    <div class="docs-workspace docs-layout">
+    <nav class="docs-mode-tabs" aria-label="Tipo de integração">
+      <a href="#mcp" data-docs-mode="mcp">MCP</a>
+      <a href="#overview" data-docs-mode="rest">API REST</a>
+    </nav>
+
+    <div id="docs-mcp-panel" class="docs-workspace docs-mcp-workspace">
+      <div class="docs-content">
+        <section id="mcp" class="docs-section">
+        <div class="section-header">
+          <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 17h-2v-2h2Zm2.07-7.25-.9.92A3.2 3.2 0 0 0 13 15h-2a4.48 4.48 0 0 1 1.32-3.18l1.24-1.25A1.92 1.92 0 0 0 14 9.2a2 2 0 1 0-4 0H8a4 4 0 1 1 8 0 3.75 3.75 0 0 1-.93 2.55Z" />
+          </svg>
+          <h2>MCP para agentes de IA</h2>
+        </div>
+        <p class="section-description">Conecte um agente de IA aos dados da API de marés pelo Model Context Protocol.</p>
+
+        <div class="info-box">
+          <strong>Comece sem chave de API</strong>
+            <p>Teste sem cadastro, com até 16 consultas por minuto por IP. <a href="/dashboard">Gere uma chave gratuita</a> para ter a cota da sua conta, compartilhada entre MCP e REST.</p>
+        </div>
+
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <h3 class="endpoint-title">Endpoint remoto</h3>
+            <span class="method-badge">MCP</span>
+          </div>
+          <div class="endpoint-url">https://mcp.tabuamare.api.br</div>
+          <p>Use esse endereço em clientes compatíveis com MCP Streamable HTTP. Em desenvolvimento local, use <code>http://localhost:3330/mcp</code>.</p>
+        </div>
+
+          <h3>Como conectar seu agente</h3>
+          <ol>
+            <li>Nas configurações do cliente, adicione um servidor MCP remoto.</li>
+            <li>Escolha Streamable HTTP e cole a URL acima. Para testar, deixe a autenticação vazia.</li>
+            <li>Salve a configuração, confira a lista de ferramentas e faça uma consulta.</li>
+          </ol>
+          <p>No Codex, você pode adicionar o servidor pelo terminal.</p>
+        <div class="code-block">
+            <button class="code-copy" type="button" data-copy-target="mcp-config-code" onclick="copyCode(this)" aria-label="Copiar comando do Codex">Copiar</button>
+            <pre id="mcp-config-code"><code class="language-bash">codex mcp add tabua-mare --url https://mcp.tabuamare.api.br</code></pre>
+        </div>
+          <p>Para usar sua chave Free, configure o cabeçalho <code>Authorization: Bearer SUA_CHAVE</code> no cliente. No Codex, salve a chave na variável de ambiente <code>TABUAMARE_API_KEY</code> e acrescente <code>--bearer-token-env-var TABUAMARE_API_KEY</code> ao comando.</p>
+
+        <h3>O que o agente pode fazer</h3>
+        <p>Depois de conectar, peça ao agente para listar estados e portos, encontrar o porto mais próximo, consultar horários e alturas de maré por porto ou coordenadas e consultar o uso da cota.</p>
+        <div class="code-block">
+          <pre><code class="language-text">Consulte as marés de Cabedelo (pb01) nos dias 1 e 2 de janeiro de 2027.</code></pre>
+        </div>
+          <p>Essa consulta usa <code>consultar_mares</code> com <code>porto</code>, <code>ano</code>, <code>mes</code> e <code>dias</code>. A ferramenta <code>consultar_cota</code> requer uma chave válida.</p>
+
+        <h3>Teste manual do transporte</h3>
+        <p>Clientes MCP cuidam da negociação inicial. Para verificar o endpoint diretamente, envie uma requisição JSON-RPC com <code>Accept: application/json, text/event-stream</code>.</p>
+        <div class="code-block">
+            <button class="code-copy" type="button" data-copy-target="mcp-curl-code" onclick="copyCode(this)" aria-label="Copiar comando de teste">Copiar</button>
+          <pre id="mcp-curl-code"><code class="language-bash">curl https://mcp.tabuamare.api.br \
+-H 'Content-Type: application/json' \
+-H 'Accept: application/json, text/event-stream' \
+-d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"meu-agente","version":"1.0"}}}'</code></pre>
+        </div>
+
+        <div class="info-box">
+          <strong>Quer colocar dados de maré no seu produto?</strong>
+            <p>Compare as cotas para integrar marés ao seu aplicativo ou fale com a equipe sobre seu projeto.</p>
+            <div class="docs-mcp-links">
+              <a href="/#planos">Ver planos da API</a>
+              <a href="/apoiar">Falar com a equipe</a>
+            </div>
+        </div>
+        </section>
+      </div>
+    </div>
+
+    <div id="docs-rest-panel" class="docs-workspace docs-layout">
       <details class="docs-mobile-index">
         <summary>Índice da documentação</summary>
         <nav aria-label="Navegação móvel da documentação">
@@ -95,7 +166,6 @@
 
       <!-- Content -->
       <div class="docs-content">
-        <!-- Visão Geral -->
         <section id="overview" class="docs-section">
           <div class="section-header">
             <svg fill="currentColor" viewBox="0 0 24 24">
@@ -916,20 +986,49 @@ navigator.geolocation.getCurrentPosition(async (pos) => {
       });
     }
 
-    const { createApp } = PetiteVue;
+    if (window.PetiteVue) {
+      PetiteVue.createApp({
+        apiVersion: 'v2',
+        showContactModal: false,
+        showMobileMenu: false,
+        url_env: window.location.origin,
+        openQuickStart() {
+          document.getElementById('quick-start-dialog').showModal();
+        },
+      }).mount();
+    }
 
-    createApp({
-      apiVersion: 'v2',
-      showContactModal: false,
-      showMobileMenu: false,
-      url_env: window.location.origin,
-      openQuickStart() {
-        document.getElementById('quick-start-dialog').showModal();
-      },
-    }).mount();
+    const docsModes = document.querySelectorAll('.docs-mode-tabs [data-docs-mode]');
+    const mcpPanel = document.getElementById('docs-mcp-panel');
+    const restPanel = document.getElementById('docs-rest-panel');
+
+    function showDocsMode() {
+      const showMcp = location.hash === '' || location.hash === '#mcp';
+      mcpPanel.hidden = !showMcp;
+      restPanel.hidden = showMcp;
+      for (const link of docsModes) {
+        if (link.dataset.docsMode === (showMcp ? 'mcp' : 'rest')) {
+          link.setAttribute('aria-current', 'true');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      }
+    }
+
+    for (const link of docsModes) {
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+        showDocsMode();
+      });
+    }
+    window.addEventListener('popstate', showDocsMode);
+    window.addEventListener('hashchange', showDocsMode);
+    showDocsMode();
 
     // Smooth scrolling para links âncora
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    document.querySelectorAll('a[href^="#"]:not([data-docs-mode])').forEach((anchor) => {
       anchor.addEventListener("click", function (e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute("href"));
