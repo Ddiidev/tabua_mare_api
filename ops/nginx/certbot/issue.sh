@@ -42,8 +42,11 @@ docker run --rm \
     --non-interactive \
     --agree-tos \
     --email "${EMAIL}" \
+    --cert-name "${DOMAIN}" \
+    --expand \
     -d "${DOMAIN}" \
     -d "www.${DOMAIN}" \
+    -d "mcp.${DOMAIN}" \
     -d "coolify-admin.${DOMAIN}"
 
 echo "Certificado emitido em /etc/letsencrypt/live/${DOMAIN}/"

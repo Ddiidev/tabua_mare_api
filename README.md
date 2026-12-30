@@ -50,6 +50,23 @@ Use um cliente pronto para integrar a API v2 à sua aplicação. Os SDKs são ma
 
 Cada cliente documenta instalação, autenticação por API key e exemplos específicos da linguagem. A API key deve ser enviada como `Authorization: Bearer <api_key>` ou `X-Api-Key: <api_key>`; veja a seção [Como enviar a API key](https://tabuamare.api.br/docs#api-key-header).
 
+### MCP
+
+Configure um servidor remoto Streamable HTTP no seu cliente MCP com a URL
+[`https://mcp.tabuamare.api.br/mcp`](https://mcp.tabuamare.api.br/mcp). Em desenvolvimento,
+use `http://localhost:3330/mcp`.
+
+O servidor oferece ferramentas para listar estados e portos, encontrar o porto
+mais próximo, consultar a tábua por porto ou coordenadas e consultar a cota.
+Por exemplo, chame `consultar_mares` com
+`{"porto":"pb01","ano":2027,"mes":1,"dias":[1,2]}`.
+
+O acesso anônimo usa o limite por IP. Uma conta gratuita pode gerar uma chave no
+dashboard e enviá-la no cabeçalho `Authorization: Bearer <api_key>` ou
+`X-Api-Key: <api_key>` do cliente MCP. Cada execução usa a mesma cota da
+API REST, conforme o plano atual da conta. A ferramenta `consultar_cota`
+requer uma chave válida. Descobrir e listar ferramentas não consome cota.
+
 ### Principais Endpoints (V2)
 
 - `GET /api/v2/states`

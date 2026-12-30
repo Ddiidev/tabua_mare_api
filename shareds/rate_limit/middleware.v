@@ -33,17 +33,15 @@ pub fn rate_limit_middleware(opts RateLimitOpts) veb.MiddlewareOptions[web_ctx.W
 	pg_holder := opts.pg_holder
 	return veb.MiddlewareOptions[web_ctx.WsCtx]{
 		handler: fn [env, pg_holder] (mut ctx web_ctx.WsCtx) bool {
-			return do_rate_limit(mut ctx, env, pg_holder)
+			return check_request(mut ctx, ctx.ip(), env, pg_holder)
 		}
 	}
 }
 
-// do_rate_limit executa a logica de rate-limit fora da closure para evitar
-// o limite de niveis de expressao do checker do V.
+// check_request contabiliza uma chamada da API, inclusive quando feita pelo MCP.
 // Sem api_key: bucket anonimo por IP. Com api_key valida: bucket do usuario
 // dono da chave ('user:<id>') com os limites do plano atual dele.
-fn do_rate_limit(mut ctx web_ctx.WsCtx, env conf_env.EnvConfig, pg_holder &infradb_pg.PgHolder) bool {
-	ip := ctx.ip()
+pub fn check_request(mut ctx web_ctx.WsCtx, ip string, env conf_env.EnvConfig, pg_holder &infradb_pg.PgHolder) bool {
 	ctx.ip = ip
 	ctx.plan = 'anon'
 	if !pg_holder.available() {

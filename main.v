@@ -110,9 +110,10 @@ fn main() {
 	}
 
 	mut api_controller_v2 := &APIControllerV2{
-		pool_conn: infradb.new()!
-		env:       env
-		pg_holder: pg_holder
+		pool_conn:       infradb.new()!
+		env:             env
+		pg_holder:       pg_holder
+		trusted_proxies: env.trusted_proxies
 	}
 
 	mut auth_controller := &AuthController{
@@ -127,6 +128,13 @@ fn main() {
 	auth_controller.init_instance_header()
 
 	app.register_controller[APIControllerV2, web_ctx.WsCtx]('/api/v2', mut api_controller_v2)!
+	mut mcp := &McpController{
+		api:             api_controller_v2
+		trusted_proxies: env.trusted_proxies
+	}
+	mcp.init_instance_header()
+	app.register_controller[McpController, web_ctx.WsCtx]('/mcp', mut mcp)!
+	app.register_host_controller[McpController, web_ctx.WsCtx](mcp_host, '/', mut mcp)!
 	app.register_controller[AuthController, web_ctx.WsCtx]('/auth', mut auth_controller)!
 	app.mount_static_folder_at('./pages/assets', '/pages/assets')!
 	app.use(handler: cache_project_previews, after: true)
