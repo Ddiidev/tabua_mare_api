@@ -53,7 +53,7 @@ Cada cliente documenta instalação, autenticação por API key e exemplos espec
 ### MCP
 
 Configure um servidor remoto Streamable HTTP no seu cliente MCP com a URL
-[`https://mcp.tabuamare.api.br/mcp`](https://mcp.tabuamare.api.br/mcp). Em desenvolvimento,
+[`https://mcp.tabuamare.api.br`](https://mcp.tabuamare.api.br). Em desenvolvimento,
 use `http://localhost:3330/mcp`.
 
 O servidor oferece ferramentas para listar estados e portos, encontrar o porto
