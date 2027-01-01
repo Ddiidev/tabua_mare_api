@@ -717,6 +717,7 @@ curl -g -X GET "${url_env}/api/v2/tabua-mare/pb01/1/[1,2,3]?year=2025"</code></p
             <p>Use a API <a href="https://nominatim.openstreetmap.org/" target="_blank">Nominatim (OpenStreetMap)</a> para descobrir a sigla do estado a partir das coordenadas do usuário:</p>
             <div class="code-block">
               <pre><code class="language-js">// 1. Obter coordenadas do usuario ( navegador )
+const url_env = '${url_env}';
 navigator.geolocation.getCurrentPosition(async (pos) => {
   const { latitude: lat, longitude: lng } = pos.coords;
 
@@ -725,7 +726,7 @@ navigator.geolocation.getCurrentPosition(async (pos) => {
     'https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lng
   );
   const j = await r.json();
-  const stateName = j.address.state || '';
+  const stateName = j.address?.state || '';
 
   // 3. Mapear nome do estado para sigla (minuscula, sem acento)
   const map = {
